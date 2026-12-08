@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}프로필 · 스윔스킬{% endblock %}
+{% block content %}
+<div class="hero">프로필</div>
+<div class="card"><h2>내 단계</h2>
+    <div class="kv"><span class="muted">단계</span><span>{{ level.name if level else '아직 진단 전' }}</span></div>
+    <div class="kv"><span class="muted">일주일 목표</span><span>일주일에 {{ profile.per_week }}번</span></div>
+    <div class="kv"><span class="muted">이용 상태</span><span>{{ ('전체 이용 중' ~ (' · 1년권' if profile.product == 'yearly' else '')) if profile.subscribed else '무료 (1주차)' }}</span></div>
+    <a class="btn btn-ghost btn-wide" href="{{ url_for('main.diagnose') }}" style="margin-top:12px">진단 다시 하기</a>
+    {% if not profile.subscribed %}<a class="btn btn-wide" href="{{ url_for('main.subscribe') }}" style="margin-top:10px">전체 프로그램 열기</a>{% endif %}
+</div>
+<form method="post" class="card"><h2>설정</h2>
+    <div class="field"><label for="pool_length">다니는 수영장 길이</label>
+        <select id="pool_length" name="pool_length">{% for p in POOL_LENGTHS %}<option value="{{ p }}" {{ 'selected' if profile.pool_length==p }}>{{ p }}</option>{% endfor %}</select></div>
+    <label class="pick"><input type="checkbox" name="ad" {{ 'checked' if user.consent_ad }}><span>새 프로그램과 할인 소식 받기</span></label>
+    <button class="btn btn-ghost btn-wide">저장</button>
+</form>
+<div class="card"><h2>더 해 보기</h2>
+    <p class="muted small">연습마다 무엇을 고치는지, 어떤 순서로 하는지 볼 수 있어요.</p>
+    <a class="btn btn-ghost btn-wide" href="{{ url_for('main.drill_list') }}" style="margin-top:10px">드릴 모음 보기</a>
+    <a class="btn btn-ghost btn-wide" href="{{ url_for('main.install') }}" style="margin-top:10px">{{ t('a2hs.link') }}</a>
+</div>
+<div class="card"><h2>계정</h2>
+    <div class="kv"><span class="muted">로그인</span><span>{{ {'kakao':'카카오','google':'구글','email':'이메일','tester':'관리자 시험','review':'심사용 계정'}[user.provider] }}{% if user.email %} · {{ user.email }}{% endif %}</span></div>
+    <a class="btn btn-ghost btn-wide" href="{{ url_for('auth.logout') }}" style="margin-top:12px">로그아웃</a>
+    <form method="post" action="{{ url_for('main.account_delete') }}" onsubmit="return confirm('탈퇴하면 내 단계와 기록이 모두 지워지고 되돌릴 수 없어요. 탈퇴할까요?')">
+        <button class="back" style="margin-top:10px">탈퇴하기</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+# 열쇠·비밀
+.env
+.env.*
+!.env.example
+admin-test-link.txt
+youtube-api-key.json
+*tokens*.json
+
+# 내 데이터·백업 (채널 수치, 노션 백업, 받은 자료)
+data/
+thumbnails/
+swim-app/research/inbox/
+*.db
+
+# 설치물·임시
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.vercel
+.DS_Store
+floorplan/.cache/
+.claude/scheduled_tasks.lock

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block shore_mod %}{% endblock %}
+{% block content %}
+<form method="post" id="f">
+    {% for key, q, opts in questions %}
+    <section class="q" data-i="{{ loop.index0 }}" hidden>
+        <button type="button" class="back" onclick="go({{ loop.index0 - 1 }})">{{ t('diag.back') }}</button>
+        <div class="prog">
+            <span class="prog-n">{{ loop.index }} / {{ questions|length }}</span>
+            <div class="prog-lane"><i style="width:{{ (loop.index / questions|length * 100)|round }}%"></i></div>
+        </div>
+        <h1 class="hero">{{ q }}</h1>
+        {% for value, label in opts %}
+        <label class="pick"><input type="radio" name="{{ key }}" value="{{ value }}" onclick="pick(this)"><span>{{ label }}</span></label>
+        {% endfor %}
+    </section>
+    {% endfor %}
+</form>
+<script>
+const steps = [...document.querySelectorAll('.q')];
+let busy = false;
+function show(i){ steps.forEach((s,k)=>s.hidden = k!==i); window.scrollTo(0,0); }
+function go(i){
+    if(i < 0){ location.href = "{{ url_for('main.home') }}"; return; }
+    if(i >= steps.length){ document.getElementById('f').submit(); return; }
+    show(i);
+}
+// 고른 줄이 칠해지는 걸 잠깐 보여 준 뒤 다음 질문으로 넘어간다
+function pick(input){
+    if(busy) return;
+    busy = true;
+    const next = +input.closest('.q').dataset.i + 1;
+    setTimeout(()=>{ busy = false; go(next); }, 180);
+}
+show(0);
+</script>
+{% endblock %}

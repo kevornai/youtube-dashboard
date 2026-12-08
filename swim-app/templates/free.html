@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}{{ t('free.h') }} · {{ t('brand') }}{% endblock %}
+{% block body_class %}focus{% endblock %}
+{% block content %}
+<form method="post" action="{{ url_for('main.log_new') }}" id="ff">
+<div class="wk-hd">
+    <div class="wk-top">
+        <a class="back" href="{{ url_for('main.home') }}" aria-label="{{ t('nav.home') }}">‹</a>
+        <button class="wk-save" type="submit">{{ t('sess.save') }}</button>
+    </div>
+    <h1 class="wk-title">{{ t('free.h') }}</h1>
+    <p class="wk-hint">{{ t('free.how') }}</p>
+</div>
+
+<div id="blocks"></div>
+<p class="empty" id="none">{{ t('free.none') }}</p>
+<button type="button" class="btn btn-ghost btn-wide" id="add" style="margin-top:14px">{{ t('free.add') }}</button>
+<p class="notice" id="warn" style="margin:14px 0 0" hidden>{{ t('free.warn') }}</p>
+<button class="btn btn-wide run-big" type="submit" style="margin-top:12px">{{ t('free.finish') }}</button>
+<div id="out" hidden></div>
+</form>
+
+<template id="blk">
+<section class="wk">
+    <div class="wk-head">
+        <div class="wk-name"><span class="wk-ko"></span><span class="wk-sub"></span></div>
+        <div class="wk-tools">
+            <a class="wk-tool info" aria-label="{{ t('sess.info') }}" title="{{ t('sess.info') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.500v.500"/></svg></a>
+            <button type="button" class="wk-tool del" aria-label="{{ t('free.remove') }}" title="{{ t('free.remove') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+    </div>
+    <label class="wk-amt">{{ t('free.per_set') }} <input type="number" inputmode="numeric" min="1" max="10000"> <span class="u"></span></label>
+    <div class="wk-body">
+        <div class="step" role="group" aria-label="{{ t('rt.sets') }}">
+            <button type="button" class="minus" aria-label="{{ t('sess.less') }}">−</button><span class="step-n"></span><button type="button" class="plus" aria-label="{{ t('sess.more') }}">+</button>
+        </div>
+        <div class="wk-sets"></div>
+    </div>
+    <div class="wk-feel" hidden>
+        <p>{{ t('sess.feel') }}</p>
+        <div class="seg">
+            {% for value, label, hint in scores %}<label><input type="radio" value="{{ value }}"><span>{{ label }}</span></label>{% endfor %}
+        </div>
+    </div>
+</section>
+</template>
+
+<div class="pop-bg" id="pick" hidden>
+    <div class="pop tall" role="dialog" aria-modal="true" aria-labelledby="pick-h" tabindex="-1">
+        <div class="pick-top"><h2 id="pick-h">{{ t('free.pick') }}</h2><button type="button" class="back pick-close">{{ t('unlock.close') }}</button></div>
+        <input type="search" id="pick-q" placeholder="{{ t('drills.find') }}" autocomplete="off">
+        <div class="pick-list">
+            {% for stroke, stroke_name, rows in groups %}
+            <div class="pick-group"><h3>{{ stroke_name }}</h3>
+            {% for d in rows %}<button type="button" class="pick-item" data-key="{{ d.key }}" data-unit="{{ d.unit }}" data-ko="{{ d.en if lang == 'en' else d.ko }}" data-en="{{ d.en }}" data-page="{{ 1 if d.how else 0 }}">{{ d.en if lang == 'en' else d.ko }}{% if lang != 'en' and d.en != d.ko %}<small>{{ d.en }}</small>{% endif %}</button>{% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+(function(){
+    const KEY = {{ store_key|tojson }}, U = {m: 'm', count: {{ ('times' if lang == 'en' else '회')|tojson }}},
+        SET = {{ t('sess.set_n', n='N')|tojson }}, INFO = {{ url_for('main.drill_detail', key='KEY')|tojson }};
+    const box = document.getElementById('blocks'), tpl = document.getElementById('blk'), none = document.getElementById('none'),
+        warn = document.getElementById('warn'), pick = document.getElementById('pick'), q = document.getElementById('pick-q');
+    const items = [...pick.querySelectorAll('.pick-item')], byKey = {};
+    items.forEach(b => byKey[b.dataset.key] = b.dataset);
+    let seq = 0;
+
+    function state(b){
+        return {k: b.dataset.key, a: +b.querySelector('.wk-amt input').value || 0, n: +b.dataset.n,
+                c: [...b.querySelectorAll('.wk-sets input')].map(i => i.checked),
+                s: (b.querySelector('.wk-feel input:checked') || {}).value || ''};
+    }
+    function store(){
+        try { localStorage.setItem(KEY, JSON.stringify([...box.children].map(state))); } catch (e) {}
+        none.hidden = box.children.length > 0;
+    }
+    function feel(b){
+        const checks = [...b.querySelectorAll('.wk-sets input')];
+        b.querySelector('.wk-feel').hidden = !(checks.length && checks.every(i => i.checked));
+    }
+    function draw(b, checked){
+        const n = +b.dataset.n, sets = b.querySelector('.wk-sets'), amount = b.querySelector('.wk-amt input').value || 0;
+        const old = checked || [...sets.querySelectorAll('input')].map(i => i.checked);
+        sets.textContent = '';
+        for (let i = 0; i < n; i++){
+            const row = document.createElement('label'), a = document.createElement('span'), r = document.createElement('span'),
+                input = document.createElement('input'), ck = document.createElement('span');
+            row.className = 'wk-set'; a.className = 'wk-a'; r.className = 'wk-r'; ck.className = 'ck'; ck.setAttribute('aria-hidden', 'true');
+            a.textContent = SET.replace('N', i + 1); r.textContent = amount + U[b.dataset.unit];
+            input.type = 'checkbox'; input.checked = !!old[i];
+            input.addEventListener('change', () => { feel(b); store(); warn.hidden = true; });
+            row.appendChild(a); row.appendChild(r); row.appendChild(input); row.appendChild(ck); sets.appendChild(row);
+        }
+        b.querySelector('.step-n').textContent = n;
+        feel(b);
+    }
+    function add(st){
+        const d = byKey[st.k];
+        if (!d) return;
+        const b = tpl.content.firstElementChild.cloneNode(true), amt = b.querySelector('.wk-amt input'), id = 'f' + (seq++);
+        b.dataset.key = st.k; b.dataset.unit = d.unit; b.dataset.n = Math.max(1, Math.min(30, st.n || 4));
+        b.querySelector('.wk-ko').textContent = d.ko;
+        b.querySelector('.wk-sub').textContent = d.en === d.ko ? '' : d.en;
+        b.querySelector('.u').textContent = U[d.unit];
+        amt.value = st.a || (d.unit === 'count' ? 5 : 25);
+        const info = b.querySelector('.info');
+        if (d.page === '1') info.href = INFO.replace('KEY', st.k); else info.hidden = true;
+        b.querySelectorAll('.wk-feel input').forEach(i => { i.name = id; i.checked = i.value === st.s; i.addEventListener('change', store); });
+        amt.addEventListener('input', () => { draw(b); store(); });
+        b.querySelector('.minus').addEventListener('click', () => { b.dataset.n = Math.max(1, +b.dataset.n - 1); draw(b); store(); });
+        b.querySelector('.plus').addEventListener('click', () => { b.dataset.n = Math.min(30, +b.dataset.n + 1); draw(b); store(); });
+        b.querySelector('.del').addEventListener('click', () => { b.remove(); store(); });
+        box.appendChild(b);
+        draw(b, st.c);
+    }
+    try { (JSON.parse(localStorage.getItem(KEY) || '[]') || []).forEach(add); } catch (e) {}
+    none.hidden = box.children.length > 0;
+
+    // 드릴 고르는 창
+    function openPick(){ q.value = ''; filter(); pick.hidden = false; document.body.classList.add('pop-open'); pick.querySelector('.pop').focus(); }
+    function closePick(){ pick.hidden = true; document.body.classList.remove('pop-open'); }
+    function filter(){
+        const w = q.value.trim().toLowerCase();
+        items.forEach(b => { b.hidden = !!w && (b.dataset.ko + ' ' + b.dataset.en).toLowerCase().indexOf(w) < 0; });
+        pick.querySelectorAll('.pick-group').forEach(g => { g.hidden = ![...g.querySelectorAll('.pick-item')].some(b => !b.hidden); });
+    }
+    document.getElementById('add').addEventListener('click', openPick);
+    pick.querySelector('.pick-close').addEventListener('click', closePick);
+    pick.addEventListener('click', e => { if (e.target === pick) closePick(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pick.hidden) closePick(); });
+    q.addEventListener('input', filter);
+    items.forEach(b => b.addEventListener('click', () => {
+        add({k: b.dataset.key}); store(); closePick();
+        box.lastElementChild.scrollIntoView({block: 'center'});
+    }));
+
+    // 저장: 체크한 세트가 있는 드릴만 보낸다
+    document.getElementById('ff').addEventListener('submit', e => {
+        const out = document.getElementById('out');
+        out.textContent = '';
+        [...box.children].map(state).forEach(st => {
+            const done = st.c.filter(Boolean).length;
+            if (!done || !st.a) return;
+            [['drill', st.k], ['amount', st.a], ['sets', done], ['score', st.s]].forEach(p => {
+                const i = document.createElement('input');
+                i.type = 'hidden'; i.name = p[0]; i.value = p[1]; out.appendChild(i);
+            });
+        });
+        if (!out.children.length){ e.preventDefault(); warn.hidden = false; warn.scrollIntoView({block: 'center'}); return; }
+        try { localStorage.removeItem(KEY); } catch (err) {}
+    });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="hero">{{ t('pay.h') }}</h1>
+<p class="subtle">{{ t('pay.sub') }}</p>
+{% if products %}
+<form method="post">
+    {% for p in products %}
+    <label class="pick plan">
+        <input type="radio" name="product" value="{{ p.key }}" {{ 'checked' if loop.first }}>
+        <span>
+            <span class="plan-name">{{ p.name }}{% if p.badge %} <span class="save-badge">{{ p.badge }}</span>{% endif %}</span>
+            <span class="price">{{ p.price|won }}</span>{% if p.per %} <span class="price-per">{{ p.per }}</span>{% endif %}
+            <span class="plan-note">{{ p.note }}</span>
+        </span>
+    </label>
+    {% endfor %}
+    <button class="btn btn-wide" style="margin-top:8px">{{ t('pay.btn') }}</button>
+</form>
+{% else %}
+<div class="notice test">{{ t('pay.none') }}</div>
+{% endif %}
+<p style="margin-top:16px"><a class="muted" href="{{ url_for('main.home') }}">{{ t('pay.later') }}</a></p>
+{% endblock %}

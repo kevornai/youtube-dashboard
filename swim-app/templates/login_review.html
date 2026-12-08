@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">심사용 계정 로그인</div>
+<p class="subtle">결제 심사 담당자용이에요. 일반 이용자는 <a href="{{ url_for('auth.login') }}">여기서 로그인</a>해 주세요.</p>
+{% if error == 'too_many' %}<div class="notice test">여러 번 틀렸어요. 10분 뒤에 다시 해 주세요.</div>
+{% elif error %}<div class="notice test">아이디나 비밀번호가 맞지 않아요.</div>{% endif %}
+<form class="card" method="post" action="{{ url_for('auth.review_login') }}">
+    <div class="field"><input name="id" autocomplete="username" autocapitalize="none" placeholder="아이디" aria-label="아이디" required></div>
+    <div class="field"><input name="password" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호" required></div>
+    <button class="btn btn-wide">로그인</button>
+</form>
+{% endblock %}

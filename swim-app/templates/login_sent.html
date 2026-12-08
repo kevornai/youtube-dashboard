@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card center" style="margin-top:24px">
+    <div class="hero">{{ t('login.sent_h') }}</div>
+    <p>{{ t('login.sent_p', email=email) }}</p>
+    <p class="muted small" style="margin-top:10px">{{ t('login.sent_spam') }}</p>
+    {% if dev_link %}
+    <div class="notice test" style="margin-top:16px">시험 환경이라 메일을 보내지 않았어요.<br><a href="{{ dev_link }}">여기를 눌러 로그인</a></div>
+    {% endif %}
+</div>
+{% endblock %}

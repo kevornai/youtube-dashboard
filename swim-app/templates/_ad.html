@@ -1,0 +1,12 @@
+{# 위쪽 광고 자리(두꺼운 것). 광고와 "PRO는 광고 없이 써요"가 번갈아 보인다. PRO에게는 안 보인다.
+   실제 광고는 연결 전이라 광고 자리는 관리자 시험 계정과 이 맥에서만 보이고, 보통 계정에는 PRO 안내만 보인다. #}
+{% macro banner() %}{% if not pro %}
+{% if ads_on %}
+<div class="adtop" data-rotate>
+    <div class="adtop-ad"><span class="adtag">{{ t('ad.tag') }}</span>{{ t('ad.slot') }}</div>
+    <a class="adtop-pro" href="{{ url_for('main.subscribe') }}"><strong>{{ t('ad.remove') }}</strong><span>{{ t('ad.go') }} ›</span></a>
+</div>
+{% else %}
+<a class="adtop slim" href="{{ url_for('main.subscribe') }}"><span class="adtop-pro"><strong>{{ t('ad.remove') }}</strong><span>{{ t('ad.go') }} ›</span></span></a>
+{% endif %}
+{% endif %}{% endmacro %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}운동 · 스윔스킬{% endblock %}
+{% block content %}
+<div class="hero">운동 직접 만들기</div>
+<div class="subtle">내 운동을 직접 짜고, 한 번씩 시간을 재면서 할 수 있어요.</div>
+<a class="btn btn-wide" href="{{ url_for('main.workout_new') }}" style="margin-bottom:16px">+ 새 운동 만들기</a>
+{% if workouts %}
+    {% for w in workouts %}
+    <a class="w-item" href="{{ url_for('main.workout_detail', wid=w.id) }}">
+        <div><div class="w-title">{{ w.title }}</div>
+        <div class="w-meta">세트 {{ w.sets|length }}개 · {{ w.pool_length }} 수영장</div></div>
+        <div class="w-dist">{{ w.total_distance }}m</div>
+    </a>
+    {% endfor %}
+{% else %}
+    <div class="empty">아직 운동이 없어요.<br>위 버튼으로 하나 만들어 보세요.</div>
+{% endif %}
+{% endblock %}

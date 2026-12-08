@@ -1,0 +1,1214 @@
+[
+ {
+  "key": "fr-bobs",
+  "stroke": "free",
+  "focus": "breath",
+  "en": "Bobs",
+  "ko": "보빙",
+  "unit": "count",
+  "how": "서서 물속으로 내려가며 숨을 내쉬고, 올라와서 들이마셔요. 물속에서 내쉬는 박자를 익혀요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-blowbobs",
+  "stroke": "free",
+  "focus": "breath",
+  "en": "Blowout Bobs",
+  "ko": "다 내쉬는 보빙",
+  "unit": "count",
+  "how": "보빙과 같지만 머리가 물에 들어가자마자 숨을 한 번에 다 내쉬어요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-strokeroll",
+  "stroke": "free",
+  "focus": "breath",
+  "en": "Stroke and Roll",
+  "ko": "스트로크 앤 롤",
+  "unit": "m",
+  "how": "자유형으로 가다가 숨 쉴 때 몸을 통째로 굴려 등으로 누워요. 머리를 들지 않고 몸을 돌려 숨 쉬는 느낌을 익혀요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-snorkel",
+  "stroke": "free",
+  "focus": "breath",
+  "en": "Snorkel Swimming",
+  "ko": "스노클 자유형",
+  "unit": "m",
+  "how": "스노클을 물고 자유형을 해요. 숨 쉬는 동작을 빼고 자세에만 집중해요.",
+  "gear": "스노클",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-cheat",
+  "stroke": "free",
+  "focus": "breath",
+  "en": "Cheat Breathing",
+  "ko": "숨 쉬는 시늉",
+  "unit": "m",
+  "how": "숨을 마시지 않고 고개만 아주 작게 돌려요. 숨 쉴 때 머리가 덜 움직이게 해요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-bilateral",
+  "stroke": "free",
+  "focus": "breath",
+  "en": "Bilateral Breathing",
+  "ko": "양쪽 호흡",
+  "unit": "m",
+  "how": "오른쪽과 왼쪽 양쪽으로 번갈아 숨을 쉬어요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-restrict",
+  "stroke": "free",
+  "focus": "breath",
+  "en": "Restricted Breathing",
+  "ko": "호흡 줄이기",
+  "unit": "m",
+  "how": "평소보다 팔을 더 여러 번 저은 뒤에 숨을 쉬어요. 숨 오래 참기 연습은 아니에요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-ballfloat",
+  "stroke": "free",
+  "focus": "body",
+  "en": "Ball Float",
+  "ko": "공 뜨기",
+  "unit": "count",
+  "how": "무릎을 안고 몸을 공처럼 말아 떠요. 폐의 공기가 몸을 띄우는 느낌을 익혀요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-letter",
+  "stroke": "free",
+  "focus": "body",
+  "en": "Letter Floats",
+  "ko": "글자 뜨기 (X·I)",
+  "unit": "count",
+  "how": "엎드려 팔다리를 X자나 I자로 뻗고 떠요. 다리를 수면 가까이 두는 힘을 익혀요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-glide",
+  "stroke": "free",
+  "focus": "body",
+  "en": "Streamline Glide",
+  "ko": "스트림라인 글라이드",
+  "unit": "count",
+  "how": "벽을 밀고 팔을 머리 위로 모은 채 미끄러져요.",
+  "gear": "",
+  "src": [
+   "ED"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-elevator",
+  "stroke": "free",
+  "focus": "body",
+  "en": "Elevator Swim",
+  "ko": "엘리베이터 스윔",
+  "unit": "m",
+  "how": "머리를 높이 든 자세에서 조금씩 낮춰 가며 헤엄쳐요. 다리가 뜨는 머리 높이를 찾아요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-uwrecov",
+  "stroke": "free",
+  "focus": "body",
+  "en": "Underwater Recovery",
+  "ko": "물속 되돌리기",
+  "unit": "m",
+  "how": "팔을 물 밖으로 넘기지 않고 물속으로 앞으로 되돌려요. 어깨를 돌리는 때를 익혀요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-overunder",
+  "stroke": "free",
+  "focus": "body",
+  "en": "Over-Under Freestyle",
+  "ko": "오버 언더 자유형",
+  "unit": "m",
+  "how": "한 팔은 물 위로, 다른 팔은 물속으로 되돌려요. 물속 되돌리기에서 보통 자유형으로 넘어가는 단계예요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-straightarm",
+  "stroke": "free",
+  "focus": "body",
+  "en": "Straight-Arm, Breath-Every-Stroke Freestyle",
+  "ko": "팔 펴고 매번 숨 쉬기",
+  "unit": "m",
+  "how": "팔을 곧게 펴서 넘기고 팔을 저을 때마다 숨을 쉬어요. 몸을 크게 굴리는 연습이에요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-sidekick",
+  "stroke": "free",
+  "focus": "kick",
+  "en": "Kicking on Your Side",
+  "ko": "사이드킥",
+  "unit": "m",
+  "how": "옆으로 누워 아래쪽 팔을 앞으로 뻗고 발차기를 해요.",
+  "gear": "오리발(선택)",
+  "src": [
+   "U-FR",
+   "ED"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-6kick",
+  "stroke": "free",
+  "focus": "kick",
+  "en": "6-Kick Switch",
+  "ko": "6킥 스위치",
+  "unit": "m",
+  "how": "옆으로 누워 6번 차고, 팔을 한 번 저어 반대쪽으로 넘어가요. 균형과 몸 굴리기를 익혀요.",
+  "gear": "오리발(선택)",
+  "src": [
+   "YSL",
+   "GM",
+   "ED"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-backkick",
+  "stroke": "free",
+  "focus": "kick",
+  "en": "Streamline Kicking on Your Back",
+  "ko": "누워서 스트림라인 킥",
+  "unit": "m",
+  "how": "등을 대고 누워 팔을 머리 위로 모으고 발차기를 해요. 무릎이 물 밖으로 나오지 않게 해요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-vertkick",
+  "stroke": "free",
+  "focus": "kick",
+  "en": "Vertical Kick",
+  "ko": "버티컬 킥 (서서 차기)",
+  "unit": "count",
+  "how": "깊은 물에서 몸을 세우고 발차기로 떠 있어요. 무릎이 아니라 엉덩이에서 차게 돼요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-wallkick",
+  "stroke": "free",
+  "focus": "kick",
+  "en": "Wall Kick",
+  "ko": "벽 잡고 킥",
+  "unit": "count",
+  "how": "벽을 잡고 엎드려 발차기를 해요. 발에 물이 걸리는 느낌을 찾아요.",
+  "gear": "",
+  "src": [
+   "U-FR",
+   "ED"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-snorkick",
+  "stroke": "free",
+  "focus": "kick",
+  "en": "Snorkel Kicking",
+  "ko": "스노클 킥",
+  "unit": "m",
+  "how": "스노클을 물고 얼굴을 넣은 채 발차기를 해요. 머리를 들지 않은 자세로 차는 연습이에요.",
+  "gear": "스노클",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-surfkick",
+  "stroke": "free",
+  "focus": "kick",
+  "en": "Surf Kicking",
+  "ko": "서프 킥",
+  "unit": "m",
+  "how": "킥판 없이 팔을 앞으로 뻗고 머리를 든 채 발차기를 해요. 엉덩이가 가라앉지 않게 차는 연습이에요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-tombstone",
+  "stroke": "free",
+  "focus": "kick",
+  "en": "Tombstone Drill",
+  "ko": "톰스톤 킥",
+  "unit": "m",
+  "how": "킥판을 세워 물을 막으면서 발차기를 해요. 저항을 이기는 힘을 길러요.",
+  "gear": "킥판",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-kickcount",
+  "stroke": "free",
+  "focus": "kick",
+  "en": "Stroke-Count Kicking",
+  "ko": "팔 수 줄여 차기",
+  "unit": "m",
+  "how": "평소보다 팔 젓는 횟수를 4~6번 줄이고 모자란 만큼 발차기로 가요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-catchup",
+  "stroke": "free",
+  "focus": "arms",
+  "en": "Catch-Up",
+  "ko": "캐치업",
+  "unit": "m",
+  "how": "한 팔을 앞에 뻗어 두고, 다른 팔이 돌아와 손이 닿으면 팔을 바꿔요.",
+  "gear": "",
+  "src": [
+   "YSL",
+   "GM",
+   "ED"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-powercu",
+  "stroke": "free",
+  "focus": "arms",
+  "en": "Power Catch-Up",
+  "ko": "파워 캐치업",
+  "unit": "m",
+  "how": "캐치업처럼 한 팔씩 젓되, 팔 전체로 물을 곧게 뒤로 밀어요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-fingertip",
+  "stroke": "free",
+  "focus": "arms",
+  "en": "Fingertip Drag",
+  "ko": "핑거팁 드래그",
+  "unit": "m",
+  "how": "팔을 앞으로 넘길 때 손끝으로 수면을 끌어요. 팔꿈치가 손보다 높게 넘어가요.",
+  "gear": "",
+  "src": [
+   "YSL",
+   "GM"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-zipper",
+  "stroke": "free",
+  "focus": "arms",
+  "en": "Zipper",
+  "ko": "지퍼 드릴",
+  "unit": "m",
+  "how": "손이 물에서 나올 때 엄지로 옆구리를 타고 겨드랑이까지 올려요.",
+  "gear": "",
+  "src": [
+   "GM"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-onearm",
+  "stroke": "free",
+  "focus": "arms",
+  "en": "Single-Arm Freestyle",
+  "ko": "한 팔 자유형",
+  "unit": "m",
+  "how": "한 팔로만 자유형을 해요. 다른 팔은 앞에 뻗거나 옆에 붙여요.",
+  "gear": "오리발(선택)",
+  "src": [
+   "YSL",
+   "ED"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-fist",
+  "stroke": "free",
+  "focus": "arms",
+  "en": "Closed Fist",
+  "ko": "주먹 쥐고 자유형",
+  "unit": "m",
+  "how": "주먹을 쥐고 자유형을 해요. 손 대신 팔뚝으로 물을 미는 느낌을 익혀요.",
+  "gear": "",
+  "src": [
+   "U-FR",
+   "YSL"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-scull",
+  "stroke": "free",
+  "focus": "arms",
+  "en": "Sculling",
+  "ko": "스컬링",
+  "unit": "m",
+  "how": "팔을 앞에 두고 손을 좌우로 저어 앞으로 가요. 손에 물이 걸리는 느낌을 익혀요.",
+  "gear": "스노클·풀부이(선택)",
+  "src": [
+   "YSL",
+   "ED"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-dogpaddle",
+  "stroke": "free",
+  "focus": "arms",
+  "en": "Human Paddle",
+  "ko": "도그 패들 (개헤엄)",
+  "unit": "m",
+  "how": "팔을 물속으로 되돌리면서 한 팔씩 물을 곧게 뒤로 당겨요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-wallpull",
+  "stroke": "free",
+  "focus": "arms",
+  "en": "Wall Pull",
+  "ko": "벽에서 당기기",
+  "unit": "count",
+  "how": "벽 앞에 서서 손과 팔뚝 전체로 물을 뒤로 미는 동작을 익혀요.",
+  "gear": "",
+  "src": [
+   "U-FR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fr-strokecnt",
+  "stroke": "free",
+  "focus": "arms",
+  "en": "Stroke-Count Swimming",
+  "ko": "스트로크 수 세기",
+  "unit": "m",
+  "how": "25m를 가는 동안 팔을 몇 번 젓는지 세요. 적을수록 한 번에 멀리 간 거예요.",
+  "gear": "",
+  "src": [
+   "U-FR",
+   "ED"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-xfloat",
+  "stroke": "back",
+  "focus": "body",
+  "en": "X Float",
+  "ko": "누워서 X자 뜨기",
+  "unit": "count",
+  "how": "등을 대고 누워 팔다리를 X자로 벌리고 떠요.",
+  "gear": "",
+  "src": [
+   "U-BK"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-ifloat",
+  "stroke": "back",
+  "focus": "body",
+  "en": "I Float",
+  "ko": "누워서 I자 뜨기",
+  "unit": "count",
+  "how": "등을 대고 누워 팔을 머리 위로 뻗어 I자로 떠요.",
+  "gear": "",
+  "src": [
+   "U-BK"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-cup",
+  "stroke": "back",
+  "focus": "body",
+  "en": "Cup on Forehead",
+  "ko": "이마에 컵 올리기",
+  "unit": "m",
+  "how": "물을 담은 컵을 이마에 올리고 떨어뜨리지 않게 배영을 해요. 머리를 가만히 두는 연습이에요.",
+  "gear": "플라스틱 컵",
+  "src": [
+   "AR",
+   "SE"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-headup",
+  "stroke": "back",
+  "focus": "body",
+  "en": "Head-Up Backstroke",
+  "ko": "헤드업 배영",
+  "unit": "m",
+  "how": "머리를 든 채 배영을 해요. 팔을 넘기는 것과 어깨가 도는 것이 이어진다는 걸 느껴요.",
+  "gear": "",
+  "src": [
+   "U-BK"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-boatkick",
+  "stroke": "back",
+  "focus": "kick",
+  "en": "Boat Kick",
+  "ko": "보트 킥",
+  "unit": "m",
+  "how": "등을 대고 누워 손을 엉덩이 옆에 두고 발차기를 해요.",
+  "gear": "",
+  "src": [
+   "U-BK"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-boardkick",
+  "stroke": "back",
+  "focus": "kick",
+  "en": "Kicking on Your Back with Kickboard",
+  "ko": "킥판 안고 배영 킥",
+  "unit": "m",
+  "how": "킥판을 무릎 위쪽에 두고 누워서 발차기를 해요. 무릎이 킥판에 닿으면 무릎을 굽히고 있는 거예요.",
+  "gear": "킥판",
+  "src": [
+   "U-BK"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-streamkick",
+  "stroke": "back",
+  "focus": "kick",
+  "en": "Kicking in Streamlined Position",
+  "ko": "스트림라인 배영 킥",
+  "unit": "m",
+  "how": "누워서 팔을 머리 위로 모으고 발차기를 해요.",
+  "gear": "",
+  "src": [
+   "U-BK"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-balkick",
+  "stroke": "back",
+  "focus": "kick",
+  "en": "Kicking in Balanced Position",
+  "ko": "옆으로 누워 배영 킥",
+  "unit": "m",
+  "how": "한쪽으로 몸을 돌려 아래쪽 팔은 머리 위로, 위쪽 팔은 몸 옆에 두고 발차기를 해요.",
+  "gear": "",
+  "src": [
+   "U-BK"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-6kick",
+  "stroke": "back",
+  "focus": "kick",
+  "en": "6-Kick Switch (Backstroke)",
+  "ko": "배영 6킥 스위치",
+  "unit": "m",
+  "how": "한 팔은 위로, 한 팔은 옆에 두고 6번 찬 뒤 팔을 한 번 저어 반대쪽으로 넘어가요.",
+  "gear": "오리발(선택)",
+  "src": [
+   "AR",
+   "SE"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-vertkick",
+  "stroke": "back",
+  "focus": "kick",
+  "en": "Vertical Kick",
+  "ko": "버티컬 킥 (서서 차기)",
+  "unit": "count",
+  "how": "깊은 물에서 몸을 세우고 발차기로 떠 있어요.",
+  "gear": "",
+  "src": [
+   "U-BK"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-onearm",
+  "stroke": "back",
+  "focus": "arms",
+  "en": "Single-Arm Backstroke",
+  "ko": "한 팔 배영",
+  "unit": "m",
+  "how": "한 팔은 옆에 붙이고 다른 팔로만 배영을 해요.",
+  "gear": "",
+  "src": [
+   "U-BK",
+   "AR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-double",
+  "stroke": "back",
+  "focus": "arms",
+  "en": "Double-Arm Backstroke",
+  "ko": "양팔 배영",
+  "unit": "m",
+  "how": "두 팔을 동시에 저어요. 몸이 덜 돌아가서 물을 곧게 뒤로 미는 연습이 돼요.",
+  "gear": "",
+  "src": [
+   "U-BK",
+   "AR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-ssd",
+  "stroke": "back",
+  "focus": "arms",
+  "en": "Single-Single-Double",
+  "ko": "한 팔·한 팔·양팔",
+  "unit": "m",
+  "how": "왼팔 한 번, 오른팔 한 번, 양팔 한 번을 이어서 해요.",
+  "gear": "",
+  "src": [
+   "U-BK"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-delay",
+  "stroke": "back",
+  "focus": "timing",
+  "en": "Delay Backstroke",
+  "ko": "딜레이 배영",
+  "unit": "m",
+  "how": "한 팔을 다 당긴 뒤에 몸을 반대쪽으로 돌리고, 그다음 팔을 넘겨요. 몸 돌리는 때를 늦추는 연습이에요.",
+  "gear": "",
+  "src": [
+   "U-BK"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-uwrecov",
+  "stroke": "back",
+  "focus": "timing",
+  "en": "Underwater-Recovery Backstroke",
+  "ko": "물속 되돌리기 배영",
+  "unit": "m",
+  "how": "당긴 팔을 물속으로 되돌리면서 배영을 해요. 몸 돌리는 때를 익혀요.",
+  "gear": "",
+  "src": [
+   "U-BK"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-sidepull",
+  "stroke": "back",
+  "focus": "arms",
+  "en": "Side Pull",
+  "ko": "옆으로 누워 당기기",
+  "unit": "m",
+  "how": "완전히 옆으로 누운 채 몸을 돌리지 않고 팔을 당겨요.",
+  "gear": "",
+  "src": [
+   "U-BK"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-fist",
+  "stroke": "back",
+  "focus": "arms",
+  "en": "Closed Fist",
+  "ko": "주먹 쥐고 배영",
+  "unit": "m",
+  "how": "주먹을 쥐고 배영을 해요. 팔뚝으로 물을 미는 느낌을 익혀요.",
+  "gear": "",
+  "src": [
+   "U-BK"
+  ],
+  "judged": false
+ },
+ {
+  "key": "bk-strokecnt",
+  "stroke": "back",
+  "focus": "arms",
+  "en": "Stroke-Count Swimming",
+  "ko": "스트로크 수 세기",
+  "unit": "m",
+  "how": "25m를 가는 동안 팔을 몇 번 젓는지 세요.",
+  "gear": "",
+  "src": [
+   "U-BK"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-backkick",
+  "stroke": "breast",
+  "focus": "kick",
+  "en": "Kicking on Your Back",
+  "ko": "누워서 평영 킥",
+  "unit": "m",
+  "how": "등을 대고 누워 평영 발차기를 해요. 무릎을 앞으로 당기지 말고 뒤꿈치를 엉덩이로 가져와요.",
+  "gear": "",
+  "src": [
+   "U-BR",
+   "ED"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-kneeboard",
+  "stroke": "breast",
+  "focus": "kick",
+  "en": "Kick on Your Back With a Board on Your Knees",
+  "ko": "무릎에 킥판 대고 평영 킥",
+  "unit": "m",
+  "how": "누워서 킥판을 무릎 위에 대고 평영 발차기를 해요. 무릎이 킥판을 치면 무릎을 당기고 있는 거예요.",
+  "gear": "킥판",
+  "src": [
+   "U-BR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-boardkick",
+  "stroke": "breast",
+  "focus": "kick",
+  "en": "Kicking With a Board",
+  "ko": "킥판 평영 킥",
+  "unit": "m",
+  "how": "킥판을 잡고 평영 발차기만 해요.",
+  "gear": "킥판",
+  "src": [
+   "U-BR",
+   "ED"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-wallkick",
+  "stroke": "breast",
+  "focus": "kick",
+  "en": "Wall Kick",
+  "ko": "벽 잡고 평영 킥",
+  "unit": "count",
+  "how": "벽을 잡고 평영 발차기를 해요. 발바닥으로 물을 미는 느낌을 찾아요.",
+  "gear": "",
+  "src": [
+   "U-BR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-vertkick",
+  "stroke": "breast",
+  "focus": "kick",
+  "en": "Vertical Kick",
+  "ko": "버티컬 평영 킥",
+  "unit": "count",
+  "how": "깊은 물에서 몸을 세우고 평영 발차기로 떠 있어요. 물을 아래로 곧게 밀게 돼요.",
+  "gear": "",
+  "src": [
+   "U-BR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-buoykick",
+  "stroke": "breast",
+  "focus": "kick",
+  "en": "Kick With Pull Buoy Between Legs",
+  "ko": "풀부이 끼고 평영 킥",
+  "unit": "m",
+  "how": "무릎 사이에 풀부이를 끼고 평영 발차기를 해요. 무릎이 벌어지지 않고 발만 바깥으로 돌아가요.",
+  "gear": "풀부이",
+  "src": [
+   "U-BR",
+   "ED"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-2k1p",
+  "stroke": "breast",
+  "focus": "timing",
+  "en": "Two-Kick, One-Pull",
+  "ko": "2킥 1풀",
+  "unit": "m",
+  "how": "발차기를 두 번 하고 팔을 한 번 저어요.",
+  "gear": "",
+  "src": [
+   "U-BR",
+   "ED"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-3k1p",
+  "stroke": "breast",
+  "focus": "timing",
+  "en": "Three-Kick, One-Pull",
+  "ko": "3킥 1풀",
+  "unit": "m",
+  "how": "발차기를 세 번 하고 팔을 한 번 저어요.",
+  "gear": "",
+  "src": [
+   "U-BR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-2p1k",
+  "stroke": "breast",
+  "focus": "timing",
+  "en": "Two-Pull, One-Kick",
+  "ko": "2풀 1킥",
+  "unit": "m",
+  "how": "팔을 두 번 젓고 발차기를 한 번 해요.",
+  "gear": "",
+  "src": [
+   "U-BR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-3p1k",
+  "stroke": "breast",
+  "focus": "timing",
+  "en": "Three-Pull, One-Kick",
+  "ko": "3풀 1킥",
+  "unit": "m",
+  "how": "팔을 세 번 젓고 발차기를 한 번 해요.",
+  "gear": "",
+  "src": [
+   "U-BR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-delay",
+  "stroke": "breast",
+  "focus": "timing",
+  "en": "Delay Breaststroke",
+  "ko": "딜레이 평영",
+  "unit": "m",
+  "how": "팔을 다 젓고 몸을 곧게 편 다음에 발차기를 해요. 팔과 다리를 따로 떼는 연습이에요.",
+  "gear": "",
+  "src": [
+   "U-BR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-dolphin",
+  "stroke": "breast",
+  "focus": "arms",
+  "en": "Breaststroke With Dolphin Kick",
+  "ko": "평영 팔 + 돌핀킥",
+  "unit": "m",
+  "how": "평영 팔에 돌핀킥을 한 번씩 붙여요. 발차기 걱정 없이 팔에 집중해요.",
+  "gear": "",
+  "src": [
+   "U-BR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-flutter",
+  "stroke": "breast",
+  "focus": "arms",
+  "en": "Breaststroke With Flutter Kick",
+  "ko": "평영 팔 + 자유형 킥",
+  "unit": "m",
+  "how": "평영 팔에 자유형 발차기를 붙여요. 몸이 위아래로 덜 출렁여요.",
+  "gear": "",
+  "src": [
+   "U-BR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-scull",
+  "stroke": "breast",
+  "focus": "arms",
+  "en": "Sculling",
+  "ko": "스컬링",
+  "unit": "m",
+  "how": "팔을 앞에 두고 손을 좌우로 저어요. 평영 팔의 옆으로 젓는 움직임을 익혀요.",
+  "gear": "",
+  "src": [
+   "U-BR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-headup",
+  "stroke": "breast",
+  "focus": "body",
+  "en": "Head-Up Breaststroke",
+  "ko": "헤드업 평영",
+  "unit": "m",
+  "how": "머리를 든 채 평영을 해요. 머리가 높으면 몸이 어떻게 가라앉는지 느껴요.",
+  "gear": "",
+  "src": [
+   "U-BR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-underwater",
+  "stroke": "breast",
+  "focus": "timing",
+  "en": "Underwater Breaststroke",
+  "ko": "물속 평영",
+  "unit": "m",
+  "how": "물속에서 평영을 해요. 팔과 다리의 박자가 자연스럽게 맞아요. 숨을 오래 참지 않아요.",
+  "gear": "",
+  "src": [
+   "U-BR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-fist",
+  "stroke": "breast",
+  "focus": "arms",
+  "en": "Closed Fist",
+  "ko": "주먹 쥐고 평영",
+  "unit": "m",
+  "how": "주먹을 쥐고 평영을 해요.",
+  "gear": "",
+  "src": [
+   "U-BR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "br-strokecnt",
+  "stroke": "breast",
+  "focus": "arms",
+  "en": "Stroke-Count Swimming",
+  "ko": "스트로크 수 세기",
+  "unit": "m",
+  "how": "25m를 가는 동안 팔을 몇 번 젓는지 세요.",
+  "gear": "",
+  "src": [
+   "U-BR"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-bodydolphin",
+  "stroke": "fly",
+  "focus": "body",
+  "en": "Body Dolphin",
+  "ko": "바디 돌핀",
+  "unit": "m",
+  "how": "팔을 몸 옆에 붙이고 몸통으로 웨이브를 타요.",
+  "gear": "",
+  "src": [
+   "SC"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-boardkick",
+  "stroke": "fly",
+  "focus": "kick",
+  "en": "Butterfly Kick with a Kickboard",
+  "ko": "킥판 돌핀킥",
+  "unit": "m",
+  "how": "킥판을 잡고 돌핀킥만 해요.",
+  "gear": "킥판",
+  "src": [
+   "U-FL"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-backkick",
+  "stroke": "fly",
+  "focus": "kick",
+  "en": "Streamlined Butterfly Kick on Your Back",
+  "ko": "누워서 돌핀킥",
+  "unit": "m",
+  "how": "등을 대고 누워 팔을 머리 위로 모으고 돌핀킥을 해요. 위아래 양쪽으로 차게 돼요.",
+  "gear": "",
+  "src": [
+   "U-FL"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-vertkick",
+  "stroke": "fly",
+  "focus": "kick",
+  "en": "Vertical Butterfly Kick",
+  "ko": "버티컬 돌핀킥",
+  "unit": "count",
+  "how": "깊은 물에서 몸을 세우고 돌핀킥으로 떠 있어요.",
+  "gear": "",
+  "src": [
+   "U-FL"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-surfkick",
+  "stroke": "fly",
+  "focus": "kick",
+  "en": "Surf Kick",
+  "ko": "서프 킥",
+  "unit": "m",
+  "how": "팔을 앞으로 뻗고 머리를 든 채 돌핀킥을 해요. 숨 쉴 때 엉덩이가 가라앉지 않게 하는 연습이에요.",
+  "gear": "",
+  "src": [
+   "U-FL"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-wallkick",
+  "stroke": "fly",
+  "focus": "kick",
+  "en": "Wall Kick",
+  "ko": "벽 잡고 돌핀킥",
+  "unit": "count",
+  "how": "벽을 잡고 엎드려 돌핀킥을 해요.",
+  "gear": "",
+  "src": [
+   "U-FL"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-4k1p",
+  "stroke": "fly",
+  "focus": "timing",
+  "en": "4-Kick, 1-Pull",
+  "ko": "4킥 1풀",
+  "unit": "m",
+  "how": "돌핀킥을 네 번 하고 팔을 한 번 저어요.",
+  "gear": "",
+  "src": [
+   "U-FL"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-onearm",
+  "stroke": "fly",
+  "focus": "timing",
+  "en": "One-Arm Butterfly With Nonstroking Arm Extended",
+  "ko": "한 팔 접영 (반대 팔 앞으로)",
+  "unit": "m",
+  "how": "한 팔은 앞에 뻗어 두고 다른 팔로만 접영을 해요. 출렁임이 작아져요.",
+  "gear": "오리발(선택)",
+  "src": [
+   "U-FL",
+   "SW",
+   "ED"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-onearmdn",
+  "stroke": "fly",
+  "focus": "timing",
+  "en": "One-Arm Butterfly With Nonstroking Arm Down",
+  "ko": "한 팔 접영 (반대 팔 옆에)",
+  "unit": "m",
+  "how": "한 팔은 몸 옆에 붙이고 다른 팔로만 접영을 해요. 출렁임이 커져요.",
+  "gear": "오리발(선택)",
+  "src": [
+   "U-FL"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-333",
+  "stroke": "fly",
+  "focus": "timing",
+  "en": "3-3-3",
+  "ko": "3-3-3 드릴",
+  "unit": "m",
+  "how": "오른팔 3번, 왼팔 3번, 양팔 3번을 이어서 해요.",
+  "gear": "오리발(선택)",
+  "src": [
+   "SW"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-flutter",
+  "stroke": "fly",
+  "focus": "body",
+  "en": "Butterfly With Flutter Kick",
+  "ko": "접영 팔 + 자유형 킥",
+  "unit": "m",
+  "how": "접영 팔에 자유형 발차기를 붙여요. 몸을 납작하게 유지하는 연습이에요.",
+  "gear": "",
+  "src": [
+   "U-FL"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-headup",
+  "stroke": "fly",
+  "focus": "body",
+  "en": "Head-up Butterfly",
+  "ko": "헤드업 접영",
+  "unit": "m",
+  "how": "머리를 든 채 접영을 해요. 몸 위치를 지키기 어렵게 만들어 연습해요.",
+  "gear": "",
+  "src": [
+   "U-FL"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-skate",
+  "stroke": "fly",
+  "focus": "timing",
+  "en": "Skate Drill",
+  "ko": "스케이트 드릴",
+  "unit": "m",
+  "how": "접영에서 숨 쉬는 때와 몸 위치를 익히는 드릴이에요. (설명 앞부분만 읽음, 방법은 확인 필요)",
+  "gear": "",
+  "src": [
+   "U-FL"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-fins",
+  "stroke": "fly",
+  "focus": "timing",
+  "en": "Butterfly With Fins",
+  "ko": "오리발 접영",
+  "unit": "m",
+  "how": "오리발을 끼고 접영을 해요. 다리가 언제 무엇을 하는지 알기 쉬워요.",
+  "gear": "오리발",
+  "src": [
+   "U-FL",
+   "ED"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-fist",
+  "stroke": "fly",
+  "focus": "arms",
+  "en": "Closed Fist",
+  "ko": "주먹 쥐고 접영",
+  "unit": "m",
+  "how": "주먹을 쥐고 접영을 해요.",
+  "gear": "",
+  "src": [
+   "U-FL"
+  ],
+  "judged": false
+ },
+ {
+  "key": "fl-strokecnt",
+  "stroke": "fly",
+  "focus": "arms",
+  "en": "Stroke-Count Swimming",
+  "ko": "스트로크 수 세기",
+  "unit": "m",
+  "how": "25m를 가는 동안 팔을 몇 번 젓는지 세요.",
+  "gear": "",
+  "src": [
+   "U-FL"
+  ],
+  "judged": false
+ }
+]

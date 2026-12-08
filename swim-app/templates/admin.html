@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>스윔스킬 관리</title><link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v=3">
+<style>table{width:100%;border-collapse:collapse;font-size:16px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}</style></head>
+<body class="no-tabs"><main class="content">
+<div class="hero">스윔스킬 관리</div>
+<p class="subtle">어느 채널에서 온 사람이 어디까지 갔는지 봐요. 링크 끝에 <code>?src=이름</code> 을 붙이면 채널별로 나뉘어요.</p>
+<div class="stat-row" style="margin-bottom:14px">
+    <div class="stat"><div class="num">{{ users }}</div><div class="lbl">가입자</div></div>
+    <div class="stat"><div class="num">{{ ad_ok }}</div><div class="lbl">소식 수신 동의</div></div>
+    <div class="stat"><div class="num">{{ totals.pay_click }}</div><div class="lbl">결제 누름</div></div>
+    <div class="stat"><div class="num">{{ totals.paid }}</div><div class="lbl">결제 완료</div></div>
+</div>
+<div class="card"><h2>채널별 (사람 수)</h2>
+<table><tr><th>채널</th><th>방문</th><th>진단</th><th>가입</th><th>결제 누름</th><th>결제</th></tr>
+{% for src, r in table %}<tr><td>{{ src }}</td><td>{{ r.visit }}</td><td>{{ r.diag_done }}</td><td>{{ r.signup }}</td><td>{{ r.pay_click }}</td><td>{{ r.paid }}</td></tr>{% endfor %}
+<tr><th>합계</th><th>{{ totals.visit }}</th><th>{{ totals.diag_done }}</th><th>{{ totals.signup }}</th><th>{{ totals.pay_click }}</th><th>{{ totals.paid }}</th></tr></table></div>
+<div class="card"><h2>단계별 가입자</h2>{% for k, n in levels.items() %}<div class="kv"><span>{{ k }}</span><span>{{ n }}명</span></div>{% else %}<p class="muted">아직 없어요.</p>{% endfor %}</div>
+<div class="card"><h2>누른 상품</h2>{% for k, n in clicks.items() %}<div class="kv"><span>{{ k }}</span><span>{{ n }}번</span></div>{% else %}<p class="muted">아직 없어요.</p>{% endfor %}</div>
+</main></body></html>

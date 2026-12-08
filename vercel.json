@@ -1,0 +1,41 @@
+{
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 300,
+      "includeFiles": "{web/**,kb/**,notion-sources.json}"
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/sync",
+      "schedule": "0 21 * * *"
+    },
+    {
+      "path": "/api/cron/finder",
+      "schedule": "20 8 * * *"
+    },
+    {
+      "path": "/api/cron/finder?mode=half",
+      "schedule": "20 21 * * *"
+    },
+    {
+      "path": "/api/cron/finder?mode=light",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/comments",
+      "schedule": "40 21 * * *"
+    },
+    {
+      "path": "/api/cron/notion",
+      "schedule": "10 21 * * *"
+    }
+  ]
+}

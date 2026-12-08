@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ t('drills.h') }} · {{ t('brand') }}{% endblock %}
+{% block shore %}{% endblock %}
+{% block content %}
+<h1 class="hero">{{ t('drills.h') }}</h1>
+<p class="subtle">{{ t('drills.sub') }}</p>
+<div class="field"><label for="dq">{{ t('drills.find') }}</label><input id="dq" type="search" autocomplete="off"></div>
+{% for stroke, stroke_name, rows in groups %}
+<div class="card dgroup">
+    <h2>{{ stroke_name }} <span class="muted small">{{ rows|length }}</span></h2>
+    {% for d in rows %}
+    {% set q = (d.ko ~ ' ' ~ d.en)|lower %}
+    {% if d.how %}
+    <a class="w-item soft ditem" href="{{ url_for('main.drill_detail', key=d.key) }}" data-q="{{ q }}">
+        <div><div class="w-title">{{ d.en if lang == 'en' else d.ko }}</div>
+        <div class="w-meta">{% if lang != 'en' %}{{ d.en }} · {% endif %}{{ d.focus_name }}</div></div><div class="w-dist">›</div>
+    </a>
+    {% else %}
+    <div class="w-item soft ditem" data-q="{{ q }}"><div><div class="w-title">{{ d.en if lang == 'en' else d.ko }}</div>{% if lang != 'en' %}<div class="w-meta">{{ d.en }}</div>{% endif %}</div></div>
+    {% endif %}
+    {% endfor %}
+</div>
+{% endfor %}
+<script>
+document.getElementById('dq').addEventListener('input', function(){
+    const q = this.value.trim().toLowerCase();
+    document.querySelectorAll('.dgroup').forEach(function(g){
+        let any = false;
+        g.querySelectorAll('.ditem').forEach(function(el){
+            const hit = !q || el.dataset.q.includes(q);
+            el.style.display = hit ? '' : 'none';
+            if (hit) any = true;
+        });
+        g.style.display = any ? '' : 'none';
+    });
+});
+</script>
+{% endblock %}

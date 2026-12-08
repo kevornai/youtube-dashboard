@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block shore_mod %}{% endblock %}
+{% block content %}
+<p class="muted">{{ t('res.your_level') }}</p>
+<h1 class="hero">{{ level.name }}</h1>
+<div class="goal"><span>{{ t('res.goal') }}</span><strong>{{ level.goal }}</strong></div>
+{% if pain_note %}<div class="notice">{{ t('res.caution') }}: {{ pain_note }}</div>{% endif %}
+<a class="btn btn-wide" href="{{ url_for('auth.login', next=url_for('main.plan')) }}">{{ t('res.login_cta') }}</a>
+<p class="muted small" style="margin:10px 0 34px">{{ t('res.login_note') }}</p>
+<div class="card">
+    <h2>{{ t('res.overview') }}</h2>
+    {% for w in plan %}
+    <div class="week-h">{{ t('week_n', n=w.week) }}{% if w.week <= free_weeks %} <span class="badge ok">{{ t('free') }}</span>{% endif %}</div>
+    {% for s in w.sessions %}<div class="kv"><span>{{ s.title }}</span><span class="muted">{{ s.total }}m</span></div>{% endfor %}
+    {% endfor %}
+</div>
+<p><a class="muted" href="{{ url_for('main.diagnose') }}">{{ t('res.again') }}</a></p>
+{% endblock %}

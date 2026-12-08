@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% from "_ad.html" import banner with context %}
+{% from "_menu.html" import drill_rows with context %}
+{% block body_class %}home{% endblock %}
+{% macro lock_icon() %}<svg class="lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg>{% endmacro %}
+{% block content %}
+<div class="a2hs" id="a2hs" hidden><a href="{{ url_for('main.install') }}">{{ t('a2hs.tip') }} <b>{{ t('a2hs.see') }} ›</b></a><button type="button" aria-label="{{ t('a2hs.hide') }}">×</button></div>
+<h1 class="hm-date">{{ t('home.date', m=cal.today.month, d=cal.today.day, w=cal.weekday) }}</h1>
+
+{% if result == 'pass' %}<div class="notice ok">{{ t('home.r_pass', n=progress.week - 1) }}</div>
+{% elif result == 'repeat' %}<div class="notice ok">{{ t('home.r_repeat', n=progress.week) }}</div>
+{% elif result == 'finish' %}<div class="notice ok">{{ t('home.r_finish') }}</div>
+{% elif result == 'saved' %}<div class="notice ok">{{ t('home.r_saved', n=progress.n - progress.done|length) }}</div>
+{% elif result == 'unlocked' and result_week %}<div class="notice ok">{{ t('home.r_unlocked', n=result_week) }}</div>
+{% elif result == 'adwait' %}<div class="notice">{{ t('home.r_adwait') }}</div>{% endif %}
+
+{{ banner() }}
+
+{% set diff = cal.this_week - cal.last_week %}
+<div class="stat-row hm-stats">
+    <div class="stat"><div class="lbl">{{ t('home.this_week') }}</div><div class="num">{{ '{:,}'.format(cal.this_week) }}m</div></div>
+    <div class="stat"><div class="lbl">{{ t('home.vs_last') }}</div>
+        <div class="num {{ 'up' if diff > 0 }}">{% if diff == 0 %}{{ t('home.same') }}{% else %}{{ '+' if diff > 0 else '−' }}{{ '{:,}'.format(diff|abs) }}m{% endif %}</div>
+        <div class="lbl">{{ t('home.last_week', n='{:,}'.format(cal.last_week)) }}</div></div>
+</div>
+
+<section class="cal" aria-label="{{ t('home.cal_month', y=cal.year, m=cal.month) }}">
+    <div class="cal-head">
+        <h2>{{ t('home.cal_month', y=cal.year, m=cal.month) }}</h2>
+        <div class="cal-nav">
+            {% if cal.prev %}<a href="{{ url_for('main.home', m=cal.prev) }}" aria-label="{{ t('home.cal_prev') }}">‹</a>{% else %}<span aria-hidden="true">‹</span>{% endif %}
+            {% if cal.next %}<a href="{{ url_for('main.home', m=cal.next) }}" aria-label="{{ t('home.cal_next') }}">›</a>{% else %}<span aria-hidden="true">›</span>{% endif %}
+        </div>
+    </div>
+    <div class="cal-grid">
+        {% for w in cal.weekdays %}<span class="cal-wd">{{ w }}</span>{% endfor %}
+        {% for wk in cal.grid %}{% for d in wk %}
+        {% if not d.in %}<span class="cal-d"></span>
+        {% elif d.log %}<a class="cal-d {{ 'today' if d.today }}" href="{{ url_for('main.swim_log_detail', log_id=d.log) }}" aria-label="{{ t('home.cal_day', d=d.day, n=d.m) }}"><span class="cal-n">{{ d.day }}</span><i class="cal-dot" style="background:{{ d.tone }}"></i></a>
+        {% else %}<span class="cal-d {{ 'today' if d.today }}"><span class="cal-n">{{ d.day }}</span></span>{% endif %}
+        {% endfor %}{% endfor %}
+    </div>
+    <p class="cal-key">{{ t('home.cal_short') }}{% for c in cal.tones %}<i class="cal-dot" style="background:{{ c }}"></i>{% endfor %}{{ t('home.cal_long') }}</p>
+</section>
+
+<section class="rt-sec">
+    <div class="rt-head"><h2>{{ t('home.routine') }}</h2><span class="muted small">{{ level.name }}</span></div>
+    {% if not next %}<p class="notice">{{ t('home.all_done') }} <a href="{{ url_for('main.diagnose') }}">{{ t('res.again') }}</a></p>{% endif %}
+    {% for w in plan %}
+    {% if w.state == 'now' and w.open %}
+    <div class="wkrow now"><span class="wk-k">{{ t('week_n', n=w.week) }}</span><span class="badge">{{ t('home.now') }}</span></div>
+    <div class="wk-open">
+        {% if progress.attempt > 1 %}<p class="muted small">{{ t('home.again', n=progress.attempt) }}</p>{% endif %}
+        <div class="days">
+            {% for d in w.sessions %}<span class="day {{ 'done' if d.done }} {{ 'now' if next and d.session == next.session }}">{{ '✓ ' if d.done }}{{ t('day_n', n=d.session) }}</span>{% endfor %}
+        </div>
+        {% if next %}
+        <div class="menu-title">{{ next.title }}{% if next.sample %} <span class="badge warn">{{ t('sample') }}</span>{% endif %}</div>
+        {{ drill_rows(next) }}
+        <p class="muted small" style="margin-top:10px">{{ t('total_m', n=next.total) }}</p>
+        {% endif %}
+    </div>
+    {% elif not w.open %}
+    <button type="button" class="wkrow locked" data-unlock="{{ w.week }}"><span><span class="wk-k">{{ t('week_n', n=w.week) }}</span><span class="wk-s">{{ t('home.wk_locked') }}</span></span>{{ lock_icon() }}</button>
+    {% elif w.state == 'passed' %}
+    <a class="wkrow" href="{{ url_for('main.plan') }}#w{{ w.week }}"><span class="wk-k">{{ t('week_n', n=w.week) }}</span><span class="badge ok">{{ t('plan.passed') }}</span></a>
+    {% else %}
+    <a class="wkrow" href="{{ url_for('main.plan') }}#w{{ w.week }}"><span><span class="wk-k">{{ t('week_n', n=w.week) }}</span><span class="wk-s">{{ t('home.wk_later', n=w.sessions|length) }}</span></span><span class="wk-go" aria-hidden="true">›</span></a>
+    {% endif %}
+    {% endfor %}
+</section>
+
+<div class="fab">
+    <div class="fab-in">
+        <a class="btn btn-line" href="{{ url_for('main.free_swim') }}">{{ t('home.free_swim') }}</a>
+        {% if next and next.open %}<a class="btn" href="{{ url_for('main.session_record', week=next.week, sess=next.session) }}">{{ t('home.do_routine') }}</a>
+        {% elif next %}<button type="button" class="btn" data-unlock="{{ next.week }}">{{ t('home.do_routine') }}</button>
+        {% else %}<a class="btn" href="{{ url_for('main.plan') }}">{{ t('home.do_routine') }}</a>{% endif %}
+    </div>
+</div>
+{% include "_unlock.html" %}
+<script>
+(function(){
+    var box = document.getElementById('a2hs'), off = false;
+    try { off = localStorage.getItem('a2hs-off') === '1'; } catch (e) {}
+    if (off || window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) return;
+    box.hidden = false;
+    box.querySelector('button').addEventListener('click', function(){ box.hidden = true; try { localStorage.setItem('a2hs-off', '1'); } catch (e) {} });
+})();
+</script>
+{% endblock %}

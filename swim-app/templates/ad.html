@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block shore %}{% endblock %}
+{% block content %}
+<div class="notice test">{{ t('ad.test') }}</div>
+<div class="ad-box">{{ t('ad.h') }}</div>
+<form method="post" action="{{ url_for('main.unlock_done', week=week) }}">
+    <button class="btn btn-wide" id="go" disabled data-wait="{{ t('ad.wait', n='N') }}" data-open="{{ t('ad.open', n=week) }}"></button>
+</form>
+<p class="center" style="margin-top:16px"><a class="muted" href="{{ url_for('main.subscribe') }}">{{ t('ad.pro') }}</a></p>
+<script>
+(function(){
+    var b = document.getElementById('go'), n = 5;
+    function tick(){
+        if (n <= 0) { b.disabled = false; b.textContent = b.dataset.open; return; }
+        b.textContent = b.dataset.wait.replace('N', n); n -= 1; setTimeout(tick, 1000);
+    }
+    tick();
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ '운동 고치기' if workout else '새 운동 만들기' }} · 스윔스킬{% endblock %}
+{% block content %}
+<div class="hero">{{ '운동 고치기' if workout else '새 운동 만들기' }}</div>
+<div class="subtle">세트를 하나씩 더해서 오늘 할 운동을 만들어요.</div>
+<div class="card">
+    <div class="field"><label for="title">운동 이름</label>
+        <input id="title" value="{{ workout.title if workout else '' }}" placeholder="예: 화요일 자유형 연습"></div>
+    <div class="field"><label for="pool_length">수영장 길이</label>
+        <select id="pool_length">
+            {% for p in POOL_LENGTHS %}<option value="{{ p }}" {{ 'selected' if workout and workout.pool_length==p }}>{{ p }}</option>{% endfor %}
+        </select></div>
+    <div class="field"><label for="notes">메모 (안 써도 돼요)</label>
+        <textarea id="notes" rows="2">{{ workout.notes if workout else '' }}</textarea></div>
+</div>
+<div class="card">
+    <h2>세트</h2>
+    <div id="groups"></div>
+    <button class="btn btn-ghost btn-sm btn-wide" onclick="addGroup()">+ 묶음 하나 더</button>
+</div>
+<div class="stat-row" style="margin-top:8px">
+    <div class="stat"><div class="num" id="totDist">0m</div><div class="lbl">모두 합친 거리</div></div>
+    <div class="stat"><div class="num" id="totTime">0:00</div><div class="lbl">쉬는 시간 합계</div></div>
+</div>
+<button class="btn btn-wide" style="margin-top:16px" onclick="save()">저장</button>
+<script>
+const STROKES={{ dict(STROKES) | tojson }};
+const EFFORTS={{ dict(EFFORTS) | tojson }};
+const PARTS={{ dict(PARTS) | tojson }};
+let groups = [
+{% if workout %}{% for g in workout.set_groups %}{part:"{{g.part}}",name:{{ (g.name or '')|tojson }},rest_between_sets_seconds:{{g.rest_between_sets_seconds}},
+ sets:[{% for s in g.sets %}{reps:{{s.reps}},distance:{{s.distance}},stroke:"{{s.stroke}}",effort:"{{s.effort}}",swim_seconds:{{s.swim_seconds}},rest_seconds:{{s.rest_seconds}},interval_seconds:{{s.interval_seconds}},goal_time_seconds:{{s.goal_time_seconds}},notes:{{ (s.notes or '')|tojson }}}{{ ',' if not loop.last }}{% endfor %}]}{{ ',' if not loop.last }}
+{% endfor %}{% endif %}];
+function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function opts(o,sel){ return Object.entries(o).map(([k,v])=>`<option value="${k}" ${k===sel?'selected':''}>${v}</option>`).join(''); }
+function num(gi,si,key,label,val){ return `<div><label>${label}</label><input type="number" min="0" inputmode="numeric" value="${val}" onchange="uS(${gi},${si},'${key}',+this.value)"></div>`; }
+function setRow(gi,si,s){ return `<div class="set-row">
+    <button class="del" aria-label="이 세트 지우기" onclick="delSet(${gi},${si})">×</button>
+    ${num(gi,si,'distance','거리 (m)',s.distance)}
+    ${num(gi,si,'reps','몇 번',s.reps)}
+    <div><label>영법</label><select onchange="uS(${gi},${si},'stroke',this.value)">${opts(STROKES,s.stroke)}</select></div>
+    <div><label>강도</label><select onchange="uS(${gi},${si},'effort',this.value)">${opts(EFFORTS,s.effort)}</select></div>
+    <div class="span2"><label>한 번 하고 쉬는 시간 (초)</label><input type="number" min="0" inputmode="numeric" value="${s.rest_seconds}" onchange="uS(${gi},${si},'rest_seconds',+this.value)"></div>
+    <details class="span2"><summary class="muted">더 자세히 (안 써도 돼요)</summary>
+        <div class="set-row" style="border:none;padding:10px 0 0;margin:0">
+        ${num(gi,si,'goal_time_seconds','목표 시간 (초)',s.goal_time_seconds)}
+        ${num(gi,si,'interval_seconds','출발 간격 (초)',s.interval_seconds)}
+        <div class="span2"><label>메모</label><input value="${esc(s.notes)}" onchange="uS(${gi},${si},'notes',this.value)"></div>
+        </div>
+    </details>
+</div>`; }
+function render(){
+    document.getElementById('groups').innerHTML = groups.map((g,gi)=>`
+    <div class="group-card">
+        <div class="group-head">
+            <div><label>묶음 이름</label><input value="${esc(g.name)}" onchange="uG(${gi},'name',this.value)"></div>
+            <div><label>구분</label><select onchange="uG(${gi},'part',this.value)">${opts(PARTS,g.part)}</select></div>
+            <div class="span2"><label>이 묶음이 끝나고 쉬는 시간 (초)</label><input type="number" min="0" inputmode="numeric" value="${g.rest_between_sets_seconds}" onchange="uG(${gi},'rest_between_sets_seconds',+this.value)"></div>
+            <button class="del" aria-label="이 묶음 지우기" onclick="delGroup(${gi})">×</button>
+        </div>
+        ${g.sets.map((s,si)=>setRow(gi,si,s)).join('')}
+        <button class="btn btn-ghost btn-sm btn-wide" onclick="addSet(${gi})">+ 세트 하나 더</button>
+    </div>`).join('');
+    totals();
+}
+function uG(gi,k,v){ groups[gi][k]=v; }
+function uS(gi,si,k,v){ groups[gi].sets[si][k]=v; totals(); }
+function addGroup(){ groups.push({part:'main',name:groups.length? (groups.length+1)+'번째 묶음':'본 운동',rest_between_sets_seconds:0,sets:[emptySet()]}); render(); }
+function emptySet(){ return {reps:4,distance:50,stroke:'free',effort:'moderate',swim_seconds:0,rest_seconds:30,interval_seconds:0,goal_time_seconds:0,notes:''}; }
+function addSet(gi){ groups[gi].sets.push(emptySet()); render(); }
+function delSet(gi,si){ groups[gi].sets.splice(si,1); render(); }
+function delGroup(gi){ groups.splice(gi,1); render(); }
+function mmss(s){ s=Math.round(s); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function totals(){ let d=0,t=0; groups.forEach(g=>g.sets.forEach(s=>{ d+=(s.reps*s.distance)||0; t+=(s.rest_seconds||0)*(s.reps||0); }));
+    document.getElementById('totDist').textContent=d+'m'; document.getElementById('totTime').textContent=mmss(t); }
+async function save(){
+    const payload={title:document.getElementById('title').value||'내 운동',pool_length:document.getElementById('pool_length').value,
+        notes:document.getElementById('notes').value,set_groups:groups};
+    const r=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const d=await r.json(); if(d.ok) location.href=d.url;
+}
+if(groups.length===0) addGroup(); else render();
+</script>
+{% endblock %}

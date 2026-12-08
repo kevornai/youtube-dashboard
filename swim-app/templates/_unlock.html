@@ -1,0 +1,32 @@
+{# 자물쇠를 눌렀을 때 뜨는 선택 창: PRO 결제 또는 광고 보고 그 주차만 열기. data-unlock="주차" 를 가진 버튼이 연다. #}
+<div class="pop-bg" id="unlock" hidden>
+    <div class="pop" role="dialog" aria-modal="true" aria-labelledby="unlock-h" tabindex="-1">
+        <h2 id="unlock-h" data-text="{{ t('unlock.h', n='N') }}"></h2>
+        <p class="muted">{{ t('unlock.p') }}</p>
+        <a class="btn btn-wide pop-pro" href="{{ url_for('main.subscribe') }}"><span>{{ t('unlock.pro') }}<small>{{ t('unlock.pro_note') }}</small></span></a>
+        <form method="post" data-action="{{ url_for('main.unlock_week', week=0) }}">
+            <button class="btn btn-ghost btn-wide" data-text="{{ t('unlock.ad', n='N') }}"></button>
+        </form>
+        <button type="button" class="back pop-close">{{ t('unlock.close') }}</button>
+    </div>
+</div>
+<script>
+(function(){
+    var bg = document.getElementById('unlock'), h = bg.querySelector('h2'), form = bg.querySelector('form'),
+        ad = form.querySelector('button'), last = null;
+    function open(week, from){
+        h.textContent = h.dataset.text.replace('N', week);
+        ad.textContent = ad.dataset.text.replace('N', week);
+        form.action = form.dataset.action.replace(/0$/, week);
+        last = from; bg.hidden = false; document.body.classList.add('pop-open');
+        bg.querySelector('.pop').focus();
+    }
+    function close(){ bg.hidden = true; document.body.classList.remove('pop-open'); if (last) last.focus(); }
+    document.querySelectorAll('[data-unlock]').forEach(function(b){
+        b.addEventListener('click', function(){ open(b.dataset.unlock, b); });
+    });
+    bg.addEventListener('click', function(e){ if (e.target === bg) close(); });
+    bg.querySelector('.pop-close').addEventListener('click', close);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !bg.hidden) close(); });
+})();
+</script>

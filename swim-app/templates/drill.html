@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ d.ko }} ({{ d.en }}) · {{ t('brand') }}{% endblock %}
+{% block shore %}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('main.drill_list') }}">{{ t('drills.back') }}</a>
+<p class="muted">{{ stroke }}{% if focus %} · {{ focus }}{% endif %}</p>
+<h1 class="hero">{{ d.en if lang == 'en' else d.ko }}</h1>
+{% if lang != 'en' and d.en != d.ko %}<p class="subtle">{{ d.en }}</p>{% endif %}
+{% if d.how %}<div class="card" style="margin-top:18px"><h2>{{ t('drills.how') }}</h2><p>{{ d.how }}</p>
+{% if lang == 'en' %}<p class="muted small" style="margin-top:8px">{{ t('drills.ko_only') }}</p>{% endif %}</div>{% endif %}
+<div class="card">
+    <div class="kv"><span class="muted">{{ t('drills.unit') }}</span><span>{{ t('drills.by_count') if d.unit == 'count' else t('drills.by_m') }}</span></div>
+    {% if d.gear %}<div class="kv"><span class="muted">{{ t('drills.gear') }}</span><span>{{ d.gear }}</span></div>{% endif %}
+</div>
+<a class="btn btn-ghost btn-wide" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query={{ (d.en ~ ' swimming drill')|urlencode }}">{{ t('drills.search') }}</a>
+{% endblock %}

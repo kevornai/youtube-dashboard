@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}기록 · 스윔스킬{% endblock %}
+{% block content %}
+<div class="hero">수영 기록</div>
+<div class="subtle">{{ log.date|kdate(true) }} · {{ log.pool_length }} 수영장</div>
+<div class="card">
+    <h2>요약</h2>
+    <div class="stat-row">
+        <div class="stat"><div class="num">{{ log.distance }}m</div><div class="lbl">거리</div></div>
+        {% if log.duration_seconds %}<div class="stat"><div class="num">{{ log.duration_seconds | mins }}</div><div class="lbl">시간</div></div>{% endif %}
+    </div>
+    {% if log.notes %}<p style="margin-top:12px">{{ log.notes }}</p>{% endif %}
+</div>
+{% if rows %}
+<div class="card">
+    <h2>한 것</h2>
+    {% for r in rows %}
+    <div class="kv"><span>{{ r.name }}<br><span class="muted small">{{ r.amount }}{{ r.unit_label }} × {{ r.sets }}세트</span></span><span>{{ r.score }}</span></div>
+    {% endfor %}
+</div>
+{% endif %}
+{% if splits or not rows %}
+<div class="card">
+    <h2>한 번씩 잰 기록</h2>
+    {% if splits %}
+    <div class="stat-row" style="margin-bottom:12px">
+        <div class="stat"><div class="num" style="color:var(--ok)">{{ best | mmss }}</div><div class="lbl">가장 빠름</div></div>
+        <div class="stat"><div class="num">{{ avg | mmss }}</div><div class="lbl">평균</div></div>
+        <div class="stat"><div class="num">{{ splits|length }}번</div><div class="lbl">횟수</div></div>
+    </div>
+    {% for s in splits %}
+    <div class="w-item soft">
+        <div><div class="w-title">{{ s.position+1 }}번째 · {{ s.distance }}m {{ s.stroke_label }}</div>
+        {% if s.goal_seconds %}<div class="w-meta">목표 {{ s.goal_seconds | mmss }}{% if s.split_seconds <= s.goal_seconds %} · 목표 안에 들어왔어요{% else %} · 목표보다 늦었어요{% endif %}</div>{% endif %}</div>
+        <div class="w-dist {{ 'best' if s.split_seconds==best }}">{{ s.split_seconds | mmss }}</div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="empty">한 번씩 잰 시간은 없어요.</div>
+    {% endif %}
+</div>
+{% endif %}
+<a class="btn btn-ghost btn-wide" href="{{ url_for('main.log') }}">기록 목록으로</a>
+{% endblock %}

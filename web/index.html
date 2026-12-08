@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>유튜브 대시보드</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">▶ 크리에이터 대시보드</div>
+    <nav>
+      <a href="#revenue" class="nav-item active" data-page="revenue">💰 수익</a>
+      <a href="#content" class="nav-item" data-page="content">📝 콘텐츠 관리</a>
+      <a href="#analysis" class="nav-item" data-page="analysis">📈 조회수 분석</a>
+      <a href="#audience" class="nav-item" data-page="audience">🧭 시청자·아이디어</a>
+      <a href="/finder" class="nav-item">🔭 채널 파인더</a>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="btn ghost sm" id="btn-export">데이터 내보내기</button>
+      <label class="btn ghost sm">데이터 가져오기<input type="file" id="file-import" accept=".json" hidden /></label>
+      <button class="btn ghost sm danger" id="btn-reset">샘플로 초기화</button>
+      <button class="btn ghost sm" id="btn-logout" hidden>로그아웃</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ===== 수익 ===== -->
+    <section id="page-revenue" class="page">
+      <header class="page-head">
+        <div>
+          <h1>수익 대시보드</h1>
+          <p class="muted" id="month-label"></p>
+        </div>
+        <div class="head-actions">
+          <button class="btn ghost" id="btn-add-revenue">+ 일 수익 입력</button>
+          <button class="btn ghost" id="btn-add-video">+ 영상 추가</button>
+          <button class="btn ghost" id="btn-channels">채널 관리</button>
+          <button class="btn ghost" id="btn-goals">목표 설정</button>
+        </div>
+      </header>
+
+      <!-- YouTube 연결 -->
+      <div class="connect-bar" id="yt-bar"></div>
+
+      <!-- AI 코치 -->
+      <div class="coach" id="coach"></div>
+
+      <!-- KPI -->
+      <div class="kpis">
+        <div class="kpi highlight">
+          <div class="kpi-label">오늘 예상 일 수익 <span class="hint" title="채널 전체 합산, 최근 7일 평균 기준">ⓘ</span></div>
+          <div class="kpi-value" id="kpi-daily">-</div>
+          <div class="kpi-sub" id="kpi-daily-sub"></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">이번 달 누적 수익</div>
+          <div class="kpi-value" id="kpi-month">-</div>
+          <div class="kpi-sub" id="kpi-month-sub"></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">월말 예상 수익</div>
+          <div class="kpi-value" id="kpi-forecast">-</div>
+          <div class="kpi-sub" id="kpi-forecast-sub"></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">이번 달 업로드</div>
+          <div class="kpi-value" id="kpi-videos">-</div>
+          <div class="kpi-sub" id="kpi-videos-sub"></div>
+        </div>
+      </div>
+
+      <!-- 이번 달 누적 수익 + 월말 예상 -->
+      <div class="card">
+        <div class="card-head"><h2>이번 달 누적 수익</h2><span class="muted" style="margin:0;font-size:12px">지금까지는 실제 값, 세로 점선 뒤는 올리는 속도에 따른 월말까지의 예상</span></div>
+        <div class="chart-toggles" id="cum-toggles"></div>
+        <div class="chart-box tall"><canvas id="chart-cum"></canvas></div>
+        <p class="muted chart-note" id="cum-note"></p>
+      </div>
+
+      <!-- 일별 수익 추이 -->
+      <div class="card">
+        <div class="card-head">
+          <h2>일별 수익 추이</h2>
+          <div class="seg" id="range-seg">
+            <button data-range="7">7일</button>
+            <button data-range="30" class="on">30일</button>
+            <button data-range="90">90일</button>
+          </div>
+        </div>
+        <div class="chart-toggles" id="chart-toggles"></div>
+        <div class="chart-box"><canvas id="chart-daily"></canvas></div>
+        <p class="muted chart-note">세로 점선 오른쪽의 반투명 막대는 아직 집계되지 않은 날부터 말일까지의 예상 하루 수익이에요. 진한 부분은 느슨할 때 속도로 올려도 들어오는 수익, 옅은 부분은 하루 4개씩 올리면 더 벌 수 있는 폭이에요.</p>
+      </div>
+
+      <!-- 업로드 리듬 -->
+      <div class="card">
+        <div class="card-head"><h2>업로드 리듬</h2><span class="muted" style="margin:0;font-size:12px">최근 8주 주간 업로드 · 점선은 주간 목표 · <button class="link" id="btn-goals-3">목표 수정</button></span></div>
+        <div id="rhythm"></div>
+      </div>
+
+      <!-- 채널 -->
+      <div class="card">
+        <div class="card-head"><h2>채널별 예상 일 수익</h2></div>
+        <div id="channel-list" class="channel-list"></div>
+      </div>
+
+      <!-- 다음 달 계획 -->
+      <div class="card" id="next-month" hidden></div>
+
+      <!-- 실적 -->
+      <div class="card">
+        <div class="card-head">
+          <h2>영상 실적</h2>
+          <div class="filters">
+            <select id="f-channel"></select>
+            <select id="f-type">
+              <option value="all">롱폼+쇼츠</option>
+              <option value="long">롱폼만</option>
+              <option value="short">쇼츠만</option>
+            </select>
+            <select id="f-period">
+              <option value="all">전체 기간</option>
+              <option value="7">최근 7일 업로드</option>
+              <option value="30" selected>최근 30일 업로드</option>
+              <option value="90">최근 90일 업로드</option>
+            </select>
+            <select id="f-sort">
+              <option value="revenue">수익순</option>
+              <option value="views">조회수순</option>
+              <option value="rpm">RPM순</option>
+              <option value="ctr">썸네일 클릭률순</option>
+              <option value="date">최신순</option>
+            </select>
+            <input id="f-search" type="search" placeholder="제목 검색" />
+          </div>
+        </div>
+        <div class="summary-row" id="perf-summary"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>제목</th><th>채널</th><th>업로드</th><th class="r">조회수</th><th class="r">수익</th><th class="r">RPM</th><th class="r">노출수</th><th class="r">클릭률</th><th></th></tr></thead>
+            <tbody id="perf-body"></tbody>
+          </table>
+        </div>
+        <p class="muted" id="reach-note" style="font-size:12px"></p>
+      </div>
+    </section>
+
+    <!-- ===== 콘텐츠 관리 (placeholder) ===== -->
+    <section id="page-content" class="page hidden">
+      <header class="page-head">
+        <div>
+          <h1>콘텐츠 관리</h1>
+          <p class="muted" id="backup-label"></p>
+        </div>
+        <div class="head-actions">
+          <button class="btn" id="btn-new-script">✨ 새 대본 만들기</button>
+          <button class="btn ghost" id="btn-backup">노션 대본 백업</button>
+          <button class="btn ghost" id="btn-scripts-reload">새로고침</button>
+        </div>
+      </header>
+      <div class="connect-bar" id="notion-bar"></div>
+      <div class="card">
+        <div class="card-head">
+          <div><h2>대본 목록</h2><span class="muted" id="scripts-count" style="font-size:12px"></span></div>
+          <div class="filters">
+            <select id="s-source"></select>
+            <select id="s-sort">
+              <option value="edited">최근 수정순</option>
+              <option value="views">조회수순</option>
+              <option value="revenue">수익순</option>
+            </select>
+            <label class="chk"><input type="checkbox" id="s-linked"> 영상 있는 것만</label>
+            <input id="s-search" type="search" placeholder="제목 검색" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>제목</th><th>채널</th><th>상태</th><th class="r">조회수</th><th class="r">수익</th><th>수정일</th><th>AI 평가</th></tr></thead>
+            <tbody id="scripts-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 대본 상세: 성적 + AI 평가 + 대본 -->
+      <div class="drawer hidden" id="drawer">
+        <div class="drawer-head">
+          <div><h2 id="d-title"></h2><p class="muted" id="d-meta"></p></div>
+          <button class="link" id="d-close">닫기 ✕</button>
+        </div>
+        <div class="drawer-scroll">
+          <div class="d-stats" id="d-stats"></div>
+          <div class="d-review" id="d-review"></div>
+          <h3 class="d-h">대본</h3>
+          <div class="d-body" id="d-body"></div>
+        </div>
+      </div>
+
+      <!-- 새 대본 만들기 -->
+      <div class="modal-bg hidden" id="wizard"><div class="modal wizard" id="wizard-box"></div></div>
+    </section>
+    <!-- ===== 조회수 분석 ===== -->
+    <section id="page-analysis" class="page hidden">
+      <header class="page-head">
+        <div><h1>조회수 분석</h1><p class="muted">무엇이 조회수를 갈랐는지, 내 채널의 실제 숫자로</p></div>
+        <div class="head-actions"><select id="an-source"></select><button class="btn ghost" id="an-reload">새로고침</button></div>
+      </header>
+      <div id="analysis-body"></div>
+    </section>
+    <!-- ===== 시청자·아이디어 ===== -->
+    <section id="page-audience" class="page hidden">
+      <header class="page-head">
+        <div><h1>시청자·아이디어</h1><p class="muted">댓글에서 시청자가 묻고 원하는 것을 모으고, 유튜브 밖 서비스 아이디어를 쌓아요</p></div>
+        <div class="head-actions"><select id="au-channel"></select><button class="btn ghost" id="au-collect">댓글 지금 수집</button></div>
+      </header>
+      <div id="audience-body"></div>
+    </section>
+  </main>
+
+  <!-- 모달 -->
+  <div class="modal-bg hidden" id="modal-bg">
+    <div class="modal">
+      <h3 id="modal-title"></h3>
+      <form id="modal-form"></form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="content.js"></script>
+  <script src="band.js"></script>
+  <script src="analysis.js"></script>
+  <script src="audience.js"></script>
+</body>
+</html>

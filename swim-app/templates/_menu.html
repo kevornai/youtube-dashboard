@@ -1,0 +1,19 @@
+{# 훈련 한 번의 드릴 목록. 줄마다 이름 / 양 × 세트 · 쉬는 시간, 오른쪽에 구분(몸풀기·연습·본운동·마무리). #}
+{% macro rest_text(r) %}{% if r.rest %} · {{ t('rt.rest_sec', n=r.rest) }}{% elif r.role != 'cool' %} · {{ t('rt.breath') }}{% endif %}{% endmacro %}
+{% macro drill_rows(s, link=True) %}
+<div class="dl">
+    {% for r in s.rows %}
+    {% if link and r.has_page %}<a class="dl-row" href="{{ url_for('main.drill_detail', key=r.key) }}">{% else %}<div class="dl-row">{% endif %}
+        <span><span class="dl-name">{{ r.name }}</span><span class="dl-sub">{{ r.amount }}{{ r.unit_label }} × {{ t('rt.n_sets', n=r.sets) }}{{ rest_text(r) }}</span></span>
+        <span class="dl-role">{{ r.role_label }}</span>
+    {% if link and r.has_page %}</a>{% else %}</div>{% endif %}
+    {% endfor %}
+</div>
+{% endmacro %}
+{% macro menu_card(s, big=False) %}
+<div class="menu {{ 'menu-big' if big }}">
+    <div class="menu-title">{{ s.title }}{% if s.sample %} <span class="badge warn">{{ t('sample') }}</span>{% endif %}{% if s.done %} <span class="badge ok">{{ t('done') }}</span>{% endif %}</div>
+    {{ drill_rows(s) }}
+    <div class="muted">{{ t('total_m', n=s.total) }}</div>
+</div>
+{% endmacro %}

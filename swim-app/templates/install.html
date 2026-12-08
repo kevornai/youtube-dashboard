@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ t('a2hs.h') }} · {{ t('brand') }}{% endblock %}
+{% block shore %}{% endblock %}
+{% block content %}
+<h1 class="hero">{{ t('a2hs.h') }}</h1>
+<p class="subtle">{{ t('a2hs.sub') }}</p>
+
+<p class="notice ok" id="is-app" hidden>{{ t('a2hs.done') }}</p>
+<p class="notice test" id="in-app" hidden>{{ t('a2hs.inapp') }}</p>
+<div class="card" id="one-tap" hidden>
+    <p style="margin-bottom:10px">{{ t('a2hs.one') }}</p>
+    <button type="button" class="btn btn-wide">{{ t('a2hs.btn') }}</button>
+</div>
+
+{% if lang == 'en' %}
+<details class="how" data-os="ios"><summary>iPhone (Safari)</summary><ol>
+    <li>Open this page in <b>Safari</b>.<small>If it opened inside YouTube or another app, choose "Open in Safari" first.</small></li>
+    <li>Tap <b>⋯</b> next to the address bar, then <b>Share</b>.<small>On older iPhones, tap the share icon (a box with an arrow) at the bottom.</small></li>
+    <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+    <li>Tap <b>Add</b> at the top right.</li>
+</ol></details>
+<details class="how" data-os="samsung"><summary>Galaxy (Samsung Internet)</summary><ol>
+    <li>Tap the menu <b>≡</b> at the bottom right.</li>
+    <li>Tap <b>Add page to</b>.</li>
+    <li>Choose <b>Home screen</b>, then <b>Add</b>.</li>
+</ol></details>
+<details class="how" data-os="chrome"><summary>Android (Chrome)</summary><ol>
+    <li>Tap <b>⋮</b> at the top right.</li>
+    <li>Tap <b>Add to Home screen</b>.</li>
+    <li>Tap <b>Install</b> (or <b>Add</b>).</li>
+</ol></details>
+{% else %}
+<details class="how" data-os="ios"><summary>아이폰 (사파리)</summary><ol>
+    <li>이 화면을 <b>사파리</b>로 엽니다.<small>유튜브나 다른 앱 안에서 열렸다면 "사파리로 열기"(나침반 그림)를 먼저 누르세요.</small></li>
+    <li>주소창 옆의 <b>⋯</b> 을 누르고 <b>공유</b>를 누릅니다.<small>예전 아이폰은 아래쪽 가운데의 공유 그림(네모에 위쪽 화살표)을 누릅니다.</small></li>
+    <li>아래로 내려서 <b>홈 화면에 추가</b>를 누릅니다.</li>
+    <li>오른쪽 위의 <b>추가</b>를 누릅니다.</li>
+</ol></details>
+<details class="how" data-os="samsung"><summary>갤럭시 (삼성 인터넷)</summary><ol>
+    <li>아래쪽 오른쪽의 메뉴 <b>≡</b> 를 누릅니다.</li>
+    <li><b>현재 페이지 추가</b>를 누릅니다.</li>
+    <li><b>홈 화면</b>을 고르고 <b>추가</b>를 누릅니다.<small>"쉬운 사용 모드"에서는 이 메뉴가 안 보일 수 있어요. 그때는 크롬으로 해 주세요.</small></li>
+</ol></details>
+<details class="how" data-os="chrome"><summary>갤럭시·안드로이드 (크롬)</summary><ol>
+    <li>오른쪽 위의 <b>⋮</b> 를 누릅니다.</li>
+    <li><b>홈 화면에 추가</b>를 누릅니다.</li>
+    <li><b>설치</b>(또는 <b>추가</b>)를 누릅니다.</li>
+</ol></details>
+{% endif %}
+<p class="muted" style="margin:18px 0">{{ t('a2hs.after') }}</p>
+<a class="btn btn-ghost btn-wide" href="{{ url_for('main.home') }}">{{ t('to_home') }}</a>
+
+<script>
+(function(){
+    var ua = navigator.userAgent, standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    if (standalone) { document.getElementById('is-app').hidden = false; return; }
+    if (/KAKAOTALK|Instagram|NAVER\(|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(ua)) document.getElementById('in-app').hidden = false;
+    var os = /iPhone|iPad|iPod/.test(ua) ? 'ios' : (/SamsungBrowser/.test(ua) ? 'samsung' : (/Android/.test(ua) ? 'chrome' : ''));
+    document.querySelectorAll('.how').forEach(function(d){ d.open = !os || d.dataset.os === os; });
+    // 안드로이드 크롬 등: 브라우저가 "설치할 수 있다"고 알려 주면 버튼 하나로 끝낸다
+    var box = document.getElementById('one-tap'), ask = window.__a2hs || null;
+    function ready(e){ ask = e; box.hidden = false; }
+    if (ask) ready(ask);
+    window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); ready(e); });
+    box.querySelector('button').addEventListener('click', function(){ if (ask) { ask.prompt(); box.hidden = true; } });
+})();
+</script>
+{% endblock %}

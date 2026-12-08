@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>채널 파인더</title>
+  <link rel="stylesheet" href="finder.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">🔭 채널 파인더 <small>구독자보다 조회수가 큰 쇼츠 채널 찾기</small></div>
+    <nav id="tabs">
+      <a href="#dash" data-tab="dash">대시보드</a>
+      <a href="#daily" data-tab="daily">데일리 떡상</a>
+      <a href="#explore" data-tab="explore">채널 탐색</a>
+      <a href="#top" data-tab="top">Top 300</a>
+      <a href="#mine" data-tab="mine">내 활동</a>
+      <a href="#setup" data-tab="setup">수집</a>
+    </nav>
+    <div class="top-right">
+      <span class="seg"><button data-fmt="short">쇼츠</button><button data-fmt="long">롱폼</button></span>
+      <select id="region"><option value="KR">한국</option><option value="JP">일본</option><option value="US">미국</option><option value="GL">해외 기타</option></select>
+      <a class="ghost" href="/">← 내 대시보드</a>
+    </div>
+  </header>
+  <div id="notice"></div>
+  <main id="view"></main>
+  <div id="modal" hidden><div class="sheet" id="sheet"></div></div>
+  <script src="finder.js"></script>
+</body>
+</html>

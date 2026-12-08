@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block body_class %}focus{% endblock %}
+{% block content %}
+<form method="post" id="sf">
+<div class="wk-hd">
+    <div class="wk-top">
+        <a class="back" href="{{ url_for('main.home') }}" aria-label="{{ t('diag.back') }}">‹</a>
+        <button class="wk-save" type="submit">{{ t('sess.save') }}</button>
+    </div>
+    <h1 class="wk-title">{{ m.title }}{% if m.sample %}<span class="badge">{{ t('sample') }}</span>{% endif %}</h1>
+    <p class="wk-hint">{{ t('sess.how') }}</p>
+</div>
+
+{% for r in m.rows %}
+<section class="wk" data-pos="{{ r.pos }}" data-sets="{{ r.sets }}" data-amount="{{ r.amount }}" data-unit="{{ r.unit }}" data-rest="{{ r.rest }}" data-scored="{{ 1 if r.scored else 0 }}">
+    <input type="hidden" name="k{{ r.pos }}" value="{{ r.key }}">
+    <input type="hidden" name="n{{ r.pos }}" value="{{ r.sets }}">
+    <div class="wk-head">
+        <div class="wk-name"><span class="wk-ko">{{ r.name }}</span><span class="wk-sub">{{ r.role_label }}<span class="wk-en-in">{% if lang != 'en' and r.en != r.name %} · {{ r.en }}{% endif %}</span></span></div>
+        <div class="wk-tools">
+            <a class="wk-tool info" href="{{ url_for('main.drill_detail', key=r.key) }}" aria-label="{{ t('sess.info') }}" title="{{ t('sess.info') }}" {{ 'hidden' if not r.has_page }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/></svg></a>
+            <button type="button" class="wk-tool swap" aria-label="{{ t('sess.swap') }}" title="{{ t('sess.swap') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h12l-3-3"/><path d="M17 16H5l3 3"/></svg></button>
+        </div>
+    </div>
+    <div class="wk-swap" hidden>
+        <label>{{ t('sess.swap_to') }}
+        <select>
+            {% for stroke, stroke_name, rows in groups %}<optgroup label="{{ stroke_name }}">
+                {% for d in rows %}<option value="{{ d.key }}" data-unit="{{ d.unit }}" data-ko="{{ d.en if lang == 'en' else d.ko }}" data-en="{{ d.en }}" data-page="{{ 1 if d.how else 0 }}" {{ 'selected' if d.key == r.key }}>{{ d.en if lang == 'en' else d.ko ~ ' · ' ~ d.en }}</option>{% endfor %}
+            </optgroup>{% endfor %}
+        </select></label>
+    </div>
+    <div class="wk-body">
+        <div class="step" role="group" aria-label="{{ t('rt.sets') }}">
+            <button type="button" class="minus" aria-label="{{ t('sess.less') }}">−</button><span class="step-n">{{ r.sets }}</span><button type="button" class="plus" aria-label="{{ t('sess.more') }}">+</button>
+        </div>
+        <div class="wk-sets"></div>
+    </div>
+    {% if r.scored %}
+    <div class="wk-feel" hidden>
+        <p>{{ t('sess.feel') }}</p>
+        <div class="seg">
+            {% for value, label, hint in scores %}
+            <label><input type="radio" name="s{{ r.pos }}" value="{{ value }}" {{ 'checked' if value == 1 }}><span>{{ label }}</span></label>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</section>
+{% endfor %}
+
+<p class="wk-note">{{ t('sess.auto') }}</p>
+<button class="btn btn-wide run-big" type="submit">{{ t('sess.finish') }}</button>
+</form>
+<script>
+(function(){
+    const KEY = {{ store_key|tojson }}, T = {sec: {{ t('rt.sec', n='N')|tojson }}, breath: {{ t('rt.breath')|tojson }},
+        m: 'm', count: {{ ('times' if lang == 'en' else '회')|tojson }}, set: {{ t('sess.set_n', n='N')|tojson }}};
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    const blocks = [...document.querySelectorAll('.wk')];
+
+    function state(b){
+        return {k: b.querySelector('[name^=k]').value, n: +b.querySelector('[name^=n]').value,
+                c: [...b.querySelectorAll('.wk-sets input')].map(i => i.checked),
+                s: (b.querySelector('.wk-feel input:checked') || {}).value || '1'};
+    }
+    function store(){
+        const all = {};
+        blocks.forEach(b => all[b.dataset.pos] = state(b));
+        try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {}
+    }
+    function feel(b){
+        const box = b.querySelector('.wk-feel');
+        if (!box) return;
+        const checks = [...b.querySelectorAll('.wk-sets input')];
+        box.hidden = !(checks.length >= +b.dataset.sets && checks.every(i => i.checked));
+    }
+    function draw(b, checked){
+        const pos = b.dataset.pos, n = +b.querySelector('[name^=n]').value, box = b.querySelector('.wk-sets');
+        const unit = b.dataset.unit, amount = b.dataset.amount, rest = +b.dataset.rest;
+        const old = checked || [...box.querySelectorAll('input')].map(i => i.checked);
+        box.innerHTML = '';
+        for (let i = 0; i < n; i++){
+            const row = document.createElement('label');
+            row.className = 'wk-set';
+            row.innerHTML = '<span class="wk-a">' + amount + T[unit] +
+                '</span><span class="wk-r">' + (rest ? T.sec.replace('N', rest) : T.breath) + '</span>' +
+                '<input type="checkbox" name="c' + pos + '_' + i + '" value="1"><span class="ck" aria-hidden="true"></span>';
+            const input = row.querySelector('input');
+            input.checked = !!old[i];
+            input.addEventListener('change', () => { feel(b); store(); });
+            box.appendChild(row);
+        }
+        b.querySelector('.step-n').textContent = n;
+        feel(b);
+    }
+    blocks.forEach(b => {
+        const pos = b.dataset.pos, st = saved[pos], nIn = b.querySelector('[name^=n]'), kIn = b.querySelector('[name^=k]');
+        const sel = b.querySelector('.wk-swap select'), swapBox = b.querySelector('.wk-swap');
+        function applyDrill(){
+            const o = sel.selectedOptions[0];
+            kIn.value = o.value;
+            b.querySelector('.wk-ko').textContent = o.dataset.ko;
+            const en = b.querySelector('.wk-en-in');
+            if (en) en.textContent = o.dataset.en === o.dataset.ko ? '' : ' · ' + o.dataset.en;
+            const info = b.querySelector('.info');
+            info.hidden = o.dataset.page !== '1';
+            info.href = {{ url_for('main.drill_detail', key='KEY')|tojson }}.replace('KEY', o.value);
+            if (o.dataset.unit !== b.dataset.unit){ b.dataset.unit = o.dataset.unit; b.dataset.amount = o.dataset.unit === 'count' ? 5 : 25; }
+        }
+        if (st){
+            if ([...sel.options].some(o => o.value === st.k)){ sel.value = st.k; applyDrill(); }
+            nIn.value = Math.max(1, Math.min(30, st.n || +nIn.value));
+            const r = b.querySelector('.wk-feel input[value="' + st.s + '"]');
+            if (r) r.checked = true;
+        }
+        draw(b, st ? st.c : null);
+        b.querySelector('.minus').addEventListener('click', () => { nIn.value = Math.max(1, +nIn.value - 1); draw(b); store(); });
+        b.querySelector('.plus').addEventListener('click', () => { nIn.value = Math.min(30, +nIn.value + 1); draw(b); store(); });
+        b.querySelector('.swap').addEventListener('click', () => { swapBox.hidden = !swapBox.hidden; });
+        sel.addEventListener('change', () => { applyDrill(); draw(b); store(); swapBox.hidden = true; });
+        b.querySelectorAll('.wk-feel input').forEach(i => i.addEventListener('change', store));
+    });
+    document.getElementById('sf').addEventListener('submit', () => { try { localStorage.removeItem(KEY); } catch (e) {} });
+})();
+</script>
+{% endblock %}

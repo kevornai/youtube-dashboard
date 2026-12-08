@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ workout.title }} · 스윔스킬{% endblock %}
+{% block content %}
+<div class="hero">{{ workout.title }}</div>
+<div class="subtle">{{ workout.pool_length }} 수영장 · 모두 {{ workout.total_distance }}m</div>
+<div class="card">
+    <h2>순서</h2>
+    {% for g in workout.set_groups %}
+        <div class="group-block">
+            <div class="group-title">{{ g.name }}{% if g.name != g.part_label %} <span class="badge">{{ g.part_label }}</span>{% endif %}</div>
+            {% for s in g.sets %}
+            <div class="w-item soft" style="align-items:flex-start">
+                <div>
+                    <div class="w-title">{{ s.distance }}m × {{ s.reps }}번 · {{ s.stroke_label }}</div>
+                    <div class="w-meta">{{ s.effort_label }}{% if s.rest_seconds %} · {{ s.rest_seconds }}초 쉬기{% endif %}{% if s.interval_seconds %} · {{ s.interval_seconds | mmss }}마다 출발{% endif %}{% if s.goal_time_seconds %} · 목표 {{ s.goal_time_seconds | mmss }}{% endif %}</div>
+                    {% if s.notes %}<div class="w-meta">{{ s.notes }}</div>{% endif %}
+                </div>
+                <div class="w-dist">{{ s.reps * s.distance }}m</div>
+            </div>
+            {% endfor %}
+            {% if g.rest_between_sets_seconds %}<div class="muted small">이 묶음이 끝나면 {{ g.rest_between_sets_seconds }}초 쉬어요.</div>{% endif %}
+        </div>
+    {% endfor %}
+</div>
+{% if workout.notes %}<div class="card"><h2>메모</h2><p>{{ workout.notes }}</p></div>{% endif %}
+<a class="btn btn-wide" href="{{ url_for('main.workout_run', wid=workout.id) }}">운동 시작</a>
+<div class="actions-row" style="margin-top:10px">
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('main.workout_edit', wid=workout.id) }}">고치기</a>
+    <button class="btn btn-danger btn-sm" onclick="delWorkout({{ workout.id }})">지우기</button>
+</div>
+<script>
+async function delWorkout(id){
+    if(!confirm("이 운동을 지울까요? 지우면 되돌릴 수 없어요.")) return;
+    const r = await fetch("/workouts/"+id+"/delete", {method:"POST"});
+    const d = await r.json();
+    if(d.ok) location.href = d.url;
+}
+</script>
+{% endblock %}

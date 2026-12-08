@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% from "_ad.html" import banner with context %}
+{% block title %}{{ t('nav.log') }} · {{ t('brand') }}{% endblock %}
+{% macro range_tabs(id) %}
+<div class="seg-tabs" role="group" aria-label="{{ t('log.range') }}" data-for="{{ id }}">
+    {% for key in ['w', 'm', 'h', 'y'] %}<button type="button" data-r="{{ key }}" aria-pressed="{{ 'true' if key == 'w' else 'false' }}">{{ t('log.r_' ~ key) }}</button>{% endfor %}
+</div>
+{% endmacro %}
+{% block content %}
+<h1 class="hero">{{ t('log.h') }}</h1>
+{{ banner() }}
+
+<section class="card" id="c-total">
+    <h2 class="sec-h">{{ t('log.total') }}</h2>
+    {{ range_tabs('total') }}
+    <p class="ch-read"><strong class="ch-num"></strong><span class="ch-sub"></span></p>
+    <div class="ch-wrap">
+        <span class="ch-top"></span>
+        <div class="ch" role="group" aria-label="{{ t('log.total') }}"></div>
+        <div class="ch-x" aria-hidden="true"></div>
+    </div>
+</section>
+
+<section class="card" id="c-stroke">
+    <h2 class="sec-h">{{ t('log.by_stroke') }}</h2>
+    {{ range_tabs('stroke') }}
+    <p class="ch-read"><span class="ch-sub"></span></p>
+    <div class="sb"></div>
+    <p class="muted small" style="margin-top:10px">{{ t('log.other_note') }}</p>
+</section>
+
+<section class="card">
+    <h2 class="sec-h">{{ t('log.past') }}</h2>
+    {% if logs %}
+        {% for l in logs %}
+        <a class="w-item soft" href="{{ url_for('main.swim_log_detail', log_id=l.id) }}">
+            <div><div class="w-title">{{ '{:,}'.format(l.distance) }}m</div>
+            <div class="w-meta">{{ l.date|kdate(true) }}{% if l.duration_seconds %} · {{ l.duration_seconds | mins }}{% endif %}</div>
+            {% if l.notes %}<div class="w-meta">{{ l.notes }}</div>{% endif %}</div>
+            <div class="w-dist">›</div>
+        </a>
+        {% endfor %}
+    {% else %}
+        <div class="empty">{{ t('log.none') }}</div>
+    {% endif %}
+</section>
+<a class="btn btn-ghost btn-wide" href="{{ url_for('main.drill_list') }}">{{ t('drills.h') }}</a>
+
+<script>
+(function(){
+    const S = {{ stats|tojson }}, P = {w: {{ t('log.p_w')|tojson }}, m: {{ t('log.p_m')|tojson }}, h: {{ t('log.p_h')|tojson }}, y: {{ t('log.p_y')|tojson }}},
+        EMPTY = {{ t('log.empty')|tojson }};
+    const fmt = n => n.toLocaleString('en-US') + 'm';
+    function nice(v){                       // 눈금 맨 위 값: 1, 2, 2.5, 5 × 10ⁿ 중 가장 가까운 위쪽
+        if (v <= 0) return 100;
+        const p = Math.pow(10, Math.floor(Math.log10(v)));
+        return [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= v);
+    }
+    function tabs(box, draw){
+        box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+            box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+            draw(b.dataset.r);
+        }));
+    }
+    // 총 거리: 세로 막대. 막대를 누르면 그 날(달)의 거리가 위에 나온다.
+    const T = document.getElementById('c-total'), num = T.querySelector('.ch-num'), sub = T.querySelector('.ch-sub'),
+        ch = T.querySelector('.ch'), xs = T.querySelector('.ch-x'), top = T.querySelector('.ch-top');
+    function drawTotal(r){
+        const d = S[r], max = nice(Math.max.apply(null, d.bars.map(b => b.v)));
+        let on = null;
+        function read(){
+            const b = on === null ? null : d.bars[on];
+            num.textContent = fmt(b ? b.v : d.total);
+            sub.textContent = b ? b.f : (d.total ? P[r] : EMPTY);
+            ch.querySelectorAll('.ch-col').forEach((c, i) => c.classList.toggle('on', i === on));
+        }
+        ch.textContent = ''; xs.textContent = '';
+        ch.className = 'ch n' + d.bars.length; xs.className = 'ch-x n' + d.bars.length;
+        top.textContent = fmt(max);
+        d.bars.forEach((b, i) => {
+            const col = document.createElement('button'), bar = document.createElement('i'), x = document.createElement('span');
+            col.type = 'button'; col.className = 'ch-col';
+            col.setAttribute('aria-label', b.f + ' ' + fmt(b.v));
+            bar.style.height = (b.v / max * 100) + '%';
+            col.appendChild(bar);
+            col.addEventListener('click', () => { on = on === i ? null : i; read(); });
+            col.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { on = i; read(); } });
+            col.addEventListener('focus', () => { on = i; read(); });
+            ch.appendChild(col);
+            x.textContent = b.l; xs.appendChild(x);
+        });
+        ch.onpointerleave = e => { if (e.pointerType === 'mouse') { on = null; read(); } };
+        read();
+    }
+    tabs(T.querySelector('.seg-tabs'), drawTotal); drawTotal('w');
+
+    // 영법별 거리: 가로 막대. 값은 막대 옆에 그대로 적는다.
+    const K = document.getElementById('c-stroke'), sb = K.querySelector('.sb'), ksub = K.querySelector('.ch-sub');
+    function drawStroke(r){
+        const d = S[r], max = Math.max.apply(null, d.strokes.map(s => s.v)) || 1;
+        ksub.textContent = d.strokes.some(s => s.v) ? P[r] : EMPTY;
+        sb.textContent = '';
+        d.strokes.forEach(s => {
+            const row = document.createElement('div'), name = document.createElement('span'), track = document.createElement('span'),
+                bar = document.createElement('i'), v = document.createElement('span');
+            row.className = 'sb-row'; name.className = 'sb-n'; track.className = 'sb-track'; v.className = 'sb-v';
+            name.textContent = s.name; v.textContent = fmt(s.v);
+            bar.style.width = (s.v / max * 100) + '%';
+            track.appendChild(bar); row.appendChild(name); row.appendChild(track); row.appendChild(v); sb.appendChild(row);
+        });
+    }
+    tabs(K.querySelector('.seg-tabs'), drawStroke); drawStroke('w');
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">{{ t('wel.h') }}</div>
+{% if error %}<div class="notice test">{{ error }}</div>{% endif %}
+<form method="post" class="card">
+    <input type="hidden" name="next" value="{{ next }}">
+    <label class="pick"><input type="checkbox" name="terms"><span>{{ t('wel.terms')|safe }}</span></label>
+    <label class="pick"><input type="checkbox" name="ad"><span>{{ t('wel.ad') }}</span></label>
+    <button class="btn btn-wide" style="margin-top:8px">{{ t('wel.btn') }}</button>
+</form>
+{% endblock %}

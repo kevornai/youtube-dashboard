@@ -1,0 +1,30 @@
+[
+  {
+    "name": "스윔스킬 쇼츠",
+    "channel": "스윔스킬",
+    "database": "134e9de6c153807aaedad0796f3dba16",
+    "kb": null,
+    "format": "short"
+  },
+  {
+    "name": "스윔스킬 롱",
+    "channel": "스윔스킬",
+    "database": "1ace9de6c153807785ebf4084afdfd1e",
+    "kb": "swimskill",
+    "format": "long"
+  },
+  {
+    "name": "단축키",
+    "channel": "단축키",
+    "database": "361e9de6c15380729800eab9eb66d02c",
+    "kb": "danchukki",
+    "format": "short"
+  },
+  {
+    "name": "스키스킬",
+    "channel": "스키스킬",
+    "database": "152e9de6c15380f2bbf0c10d8d65d9c5",
+    "kb": "skiskill",
+    "format": "short"
+  }
+]

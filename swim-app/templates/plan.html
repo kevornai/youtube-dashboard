@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_menu.html" import menu_card with context %}
+{% block content %}
+<h1 class="hero">{{ t('plan.h') }}</h1>
+<p class="subtle">{{ level.name }}<br>{{ t('res.goal') }}: {{ level.goal }}</p>
+{% if pain_note %}<div class="notice">{{ t('res.caution') }}: {{ pain_note }}</div>{% endif %}
+<p class="muted small" style="margin-bottom:18px">{{ t('plan.rule', n=progress.n) }}</p>
+{% for w in plan %}
+<div class="card" id="w{{ w.week }}">
+    <h2>{{ t('week_n', n=w.week) }}{% if w.week == 1 %} <span class="badge ok">{{ t('free') }}</span>{% endif %}{% if w.state == 'passed' %} <span class="badge ok">{{ t('plan.passed') }}</span>{% elif w.state == 'now' and progress.attempt > 1 %} <span class="badge warn">{{ t('plan.again', n=progress.attempt) }}</span>{% endif %}</h2>
+    {% if w.open %}
+        {% for s in w.sessions %}{{ menu_card(s) }}{% endfor %}
+    {% else %}
+        {% for s in w.sessions %}<div class="kv"><span>{{ s.title }}</span><span class="muted">{{ t('locked') }}</span></div>{% endfor %}
+        <p class="muted small" style="margin:10px 0 12px">{{ t('res.locked') }}</p>
+        <button type="button" class="btn btn-wide" data-unlock="{{ w.week }}">{{ t('unlock.h', n=w.week) }}</button>
+    {% endif %}
+</div>
+{% endfor %}
+<a class="btn btn-ghost btn-wide" href="{{ url_for('main.drill_list') }}">{{ t('drills.h') }}</a>
+{% include "_unlock.html" %}
+{% endblock %}

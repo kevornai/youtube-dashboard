@@ -1,0 +1,9 @@
+.env
+.env.*
+.venv
+__pycache__
+*.db
+*.pyc
+research
+design-backup
+admin-test-link.txt

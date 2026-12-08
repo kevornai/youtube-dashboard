@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}운동 중 · {{ workout.title }}{% endblock %}
+{% block content %}
+<div class="hero">{{ workout.title }}</div>
+<div class="subtle">{{ workout.pool_length }} 수영장 · 도착할 때마다 큰 버튼을 눌러 주세요.</div>
+
+<div class="card" id="runner">
+    <div class="run-status" id="status">준비</div>
+    <div class="run-clock" id="clock">0:00</div>
+    <div class="run-rep" id="repLabel"></div>
+    <div class="run-set" id="setLabel"></div>
+    <div class="run-next" id="nextLabel"></div>
+    <button class="btn btn-wide run-big" id="lapBtn" onclick="mainBtn()">도착했어요</button>
+    <div class="actions-row" style="margin-top:10px">
+        <button class="btn btn-ghost btn-sm" id="restartBtn" onclick="restartRep()">이번 것 다시 재기</button>
+        <button class="btn btn-danger btn-sm" onclick="endWorkout()">운동 끝내기</button>
+    </div>
+</div>
+
+<div class="card">
+    <h2>한 번씩 잰 기록</h2>
+    <div id="splits" class="empty">아직 기록이 없어요.</div>
+</div>
+
+<script>
+const QUEUE = {{ queue | tojson }};
+// 세트를 한 번씩으로 풀어 놓는다 (4번짜리 세트 → 4칸)
+let plan = [];
+QUEUE.forEach(g => { for(let r=0;r<g.reps;r++){ plan.push({...g, repIndex:r+1}); } });
+let idx = 0, startT = 0, timer = null, state = 'idle'; // idle|swim|rest
+let restTarget = 0; // 지금 쉬어야 하는 시간(초)
+let splits = [];
+
+function fmt(sec){ sec=Math.max(0,Math.floor(sec)); return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'); }
+function tick(){
+    const el = (performance.now()-startT)/1000;
+    const target = state==='swim' ? plan[idx].swim : restTarget;
+    const remain = target>0 ? target-el : el;
+    document.getElementById('clock').textContent = fmt(remain);
+    if(target>0 && el>=target){ if(state==='swim'){finishRep();} else {startRep();} }
+}
+function paint(){
+    const p = plan[idx]; if(!p){ return; }
+    document.getElementById('repLabel').textContent = p.distance + 'm ' + p.stroke_label + ' · ' + p.repIndex + '번째 / ' + p.reps + '번';
+    document.getElementById('setLabel').textContent = p.group + ' · ' + p.effort;
+    const n = plan[idx+1];
+    document.getElementById('nextLabel').textContent = n ? ('다음: ' + n.distance + 'm ' + n.stroke_label) : '마지막이에요!';
+    document.getElementById('status').textContent = state==='swim' ? '수영 중' : (state==='rest' ? '쉬는 시간' : '준비');
+    document.getElementById('lapBtn').textContent = state==='rest' ? '쉬지 않고 바로 출발' : '도착했어요';
+}
+function startRep(){
+    state='swim'; startT=performance.now(); paint();
+    if(timer) clearInterval(timer);
+    timer=setInterval(tick,200); tick();
+}
+function finishRep(){
+    if(state!=='swim') return;
+    const split = Math.round((performance.now()-startT)/1000);
+    const p = plan[idx];
+    splits.push({distance:p.distance, stroke:p.stroke, label:p.stroke_label, split, goal:p.goal||0, hr:0});
+    renderSplits();
+    if(idx>=plan.length-1){ endWorkout(); return; }
+    // 묶음이 바뀌고 묶음 뒤 휴식이 있으면 그만큼 쉰다
+    const next = plan[idx+1];
+    const restFor = p.rest || (p.group!==next.group ? (p.group_rest||0) : 0);
+    idx++;
+    if(restFor>0){ restTarget = restFor; state='rest'; startT=performance.now(); paint(); tick(); }
+    else { startRep(); }
+}
+function mainBtn(){ if(state==='rest') startRep(); else finishRep(); }
+function restartRep(){ startT=performance.now(); state='swim'; paint(); tick(); }
+function renderSplits(){
+    if(!splits.length) return;
+    const best = Math.min(...splits.map(s=>s.split||1e9));
+    document.getElementById('splits').className='';
+    document.getElementById('splits').innerHTML = splits.map((s,i)=>`
+      <div class="w-item soft">
+        <div><div class="w-title">${i+1}번째 · ${s.distance}m ${s.label}</div>
+        ${s.goal?`<div class="w-meta">목표 ${fmt(s.goal)}</div>`:''}</div>
+        <div class="w-dist ${s.split===best?'best':''}">${fmt(s.split)}</div>
+      </div>`).join('');
+}
+async function endWorkout(){
+    if(timer) clearInterval(timer);
+    if(!confirm("운동을 끝내고 기록을 저장할까요?")) { startRep(); return; }
+    const r = await fetch("{{ url_for('main.workout_finish', wid=workout.id) }}", {method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({reps:splits, notes:''})});
+    const d = await r.json(); if(d.ok) location.href=d.url;
+}
+startRep();
+</script>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_menu.html" import menu_card with context %}
+{% block main_class %}bleed{% endblock %}
+{% block shore %}{% endblock %}
+{% block content %}
+<div class="stage">
+    <section class="say">
+        <h1>{{ t('land.h1')|safe }}</h1>
+        <p>{{ t('land.sub') }}</p>
+    </section>
+    <div class="water" aria-hidden="true"><div class="wave w1"></div><div class="wave w2"></div><div class="rope"></div><div class="wave w3"></div></div>
+    <section class="sheet"><div class="sheet-in">
+        <a class="btn btn-wide btn-main" href="{{ url_for('main.diagnose') }}">{{ t('land.cta') }}</a>
+        <p class="fine">{{ t('land.fine') }}</p>
+        <p class="fine"><a href="{{ url_for('auth.login') }}">{{ t('land.have') }}</a></p>
+        <p class="fine"><a href="{{ url_for('main.install') }}">{{ t('a2hs.link') }}</a></p>
+    </div></section>
+</div>
+<section class="under">
+    <div class="slate">
+        <h2>{{ t('land.sample_h') }}</h2>
+        {{ menu_card(sample) }}
+        <p class="muted small">{{ t('land.sample_note') }}</p>
+    </div>
+    {% if products %}
+    <div class="slate" style="margin-top:14px">
+        <h2>{{ t('land.price_h') }}</h2>
+        <p>{{ t('land.price_free') }}</p>
+        {% for p in products %}
+        <div class="kv"><span>{{ p.name }}{% if p.badge %} <span class="save-badge">{{ p.badge }}</span>{% endif %}</span><span><strong>{{ p.price|won }}</strong>{% if p.per %} <span class="muted small">{{ p.per }}</span>{% endif %}</span></div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
